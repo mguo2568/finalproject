@@ -7,7 +7,9 @@ recipient: "BST260 Teaching Team, Fall 2026"
 
 # Abstract (motivation and giving some indication of your results)
 
-# CDC Homicide Mortality
+# Descriptive Statistics
+
+## CDC Homicide Mortality
 
 ```{r}
 library(dslabs)
@@ -45,6 +47,161 @@ barplot(top_pop, names.arg=top_pop_state, xlab="State", ylab="Population Proport
 ```{r}
 intersect(murders[[2]][1:10], murders_pop[[2]][1:10])
 ```
+
+# Analysis of Association
+
+## Poisson Regression
+
+Having lived in Northeastern and Midwestern states within the United States, I am interested in whether murder rates differ between these two regions and thus ran a similar analysis to that in Problem Set 6 for these two regions. Northeastern states include New York, Pennsylvania, Massachusetts, Connecticut, and New Jersey. Midwestern states include Illinois, Indiana, Ohio, Michigan, and Wisconsin.
+
+```{r}
+northeast <- murders |> filter(abb=="CT"|abb=="NY"|abb=="PA"|abb=="MA"|abb=="NJ")
+northeast_mr <- sum(northeast$total) / sum(northeast$population) * 100000
+northeast_mr
+```
+
+```{r}
+midwestern <- murders |> filter(abb=="IL"|abb=="IN"|abb=="OH"|abb=="MI"|abb=="WI")
+
+midwestern_mr <- sum(midwestern$total) / sum(midwestern$population) * 100000
+midwestern_mr
+```
+
+```{r}
+NEMW <- rbind(northeast, midwestern)
+NEMW_2 <- NEMW |> mutate(NEMWRegion = if_else(abb=="CT"|abb=="NY"|abb=="PA"|abb=="MA"|abb=="NJ", "northeast", "midwestern"))
+NEMW_2
+```
+
+```{r}
+lm_pois = glm(total ~ NEMWRegion-1 + offset(log(population/100000)),
+        family="poisson", data=NEMW_2)
+summary(lm_pois)
+exp(confint(lm_pois))
+```
+
+------------------------------------------------------------------------
+
+## Inference with Linear Model
+
+```{r}
+# CDC Firearm Mortality
+# Read and view the data
+data(cdcfiremort, package = "finalproject")
+cdcmort <- cdcfiremort
+#View(cdcmort)
+
+library(ggplot2)
+library(dplyr)
+library(lubridate)
+library(tidyr)
+meanmort <- cdcmort |> group_by(YEAR) |> summarise(mean(Death.Rate))
+```
+
+```{r}
+cdcmort_murders <- cdcmort |> rename(state=Location) |> left_join(murders, by="state")
+
+meanmort_3 <- cdcmort_murders |> group_by(YEAR, region) |> filter(YEAR!=2005) |> summarise(mean.rate=mean(Death.Rate)) |> rename(Year = YEAR)
+meanmort_3 
+```
+
+```{r}
+nd_murders <- nd |> rename(state=State) |> left_join(murders, by="state")
+
+permis_murd <- nd_murders |> filter(Effect=="Permissive", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(region, Effective.Date.Year, name="permissive_murd") |> complete(region, Effective.Date.Year = 2014:2024, fill = list(permissive_murd = 0)) |> rename(Year = Effective.Date.Year)
+permis_murd
+```
+
+```{r}
+restri_murd <- nd_murders |> filter(Effect=="Restrictive", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(region, Effective.Date.Year, name="restrictive_murd") |> complete(region, Effective.Date.Year = 2014:2024, fill = list(restrictive_murd = 0)) |> rename(Year = Effective.Date.Year)
+restri_murd
+```
+
+```{r}
+handgun_murd <- nd_murders |> rename(HL = Handguns.or.Long.Guns) |> filter(HL =="handgun", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(region, Effective.Date.Year, name="handgun_murd") |> complete(region, Effective.Date.Year = 2014:2024, fill = list(handgun_murd = 0)) |> rename(Year = Effective.Date.Year)
+handgun_murd
+```
+
+```{r}
+pp_murd <- nd_murders |> rename(LC = Law.Class) |> filter(LC =="prohibited possessor", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(region, Effective.Date.Year, name="pp_murd") |> complete(region, Effective.Date.Year = 2014:2024, fill = list(pp_murd = 0)) |> rename(Year = Effective.Date.Year)
+pp_murd
+```
+
+```{r}
+df_murd <- meanmort_3 |> left_join(restri_murd, by = c("region", "Year")) |> left_join(permis_murd, by = c("region", "Year")) |> left_join(handgun_murd, by = c("region", "Year")) |> left_join(pp_murd, by = c("region", "Year")) |>  mutate(permissive_murd = replace_na(permissive_murd, 0L), restrictive_murd = replace_na(restrictive_murd, 0L), handgun_murd = replace_na(handgun_murd, 0L), pp_murd = replace_na(pp_murd, 0L))
+df_murd
+```
+```{r}
+murders_region <- murders |> group_by(region) |> summarise( homicide_rate_2010 = sum(total) / sum(population) * 100000, .groups = "drop")
+
+df_murd <- df_murd |> left_join(murders_region, by = "region")
+```
+
+```{r}
+lm_murd <- lm(mean.rate ~ restrictive_murd + permissive_murd + handgun_murd + pp_murd + homicide_rate_2010, data=df_murd)
+summary(lm_murd)
+```
+
+```{r}
+lm_murd_2 <- lm(mean.rate ~ restrictive_murd + permissive_murd, data=df_murd)
+summary(lm_murd_2)
+```
+
+------------------------------------------------------------------------
+
+## TabICL prediction
+
+Previously predictions were made for firearm mortality based on site-year data, which had a sample size of 561. Here, an attempt is made to predict firearm mortality based on region-year data, with homicide mortality in 2010 provided by the murders dataset as an additional predictor.
+
+```{r}
+# install.packages("reticulate")
+library(reticulate)
+py_require(c("tabicl", "pandas"))
+pd <- import("pandas")
+np <- import("numpy")
+tabicl <- import("tabicl")
+```
+
+```{r}
+pd <- reticulate::import("pandas")
+np <- reticulate::import("numpy")
+
+train <- df_murd |> filter(Year <= 2020)
+test  <- df_murd |> filter(Year >= 2021)
+
+X_train <- train |> select(region, Year, permissive_murd, restrictive_murd, handgun_murd, pp_murd, homicide_rate_2010)
+X_train_py <- pd$DataFrame(X_train)
+y_train <- train$mean.rate
+y_train_py <- np$array(as.numeric(y_train), dtype = "float64")
+
+X_test <- test |> select(region, Year, permissive_murd, restrictive_murd, handgun_murd, pp_murd, homicide_rate_2010)
+X_test_py  <- pd$DataFrame(X_test)
+y_test <- test$mean.rate
+```
+
+```{r}
+tabicl_model <- tabicl$TabICLRegressor()
+tabicl_model$fit(X_train_py, y_train_py)
+
+tabicl_pred <- as.numeric(tabicl_model$predict(X_test_py))
+
+MAE  <- mean(abs(y_test - tabicl_pred))
+RMSE <- sqrt(mean((y_test - tabicl_pred)^2))
+MAE
+RMSE
+```
+
+```{r}
+plot(tabicl_pred, y_test)
+abline(a=0, b=1)
+```
+
+```{r}
+r2_test <- 1 - sum((y_test - tabicl_pred)^2) /
+  sum((y_test - mean(y_test))^2)
+r2_test
+```
+
 
 ------------------------------------------------------------------------
 
