@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Annie Guo">
+<meta name="dcterms.date" content="2026-11-18">
+
+<title>BST260 Final Project Proposal</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="homi_files/libs/clipboard/clipboard.min.js"></script>
+<script src="homi_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="homi_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="homi_files/libs/quarto-html/popper.min.js"></script>
+<script src="homi_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="homi_files/libs/quarto-html/anchor.min.js"></script>
+<link href="homi_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="homi_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="homi_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="homi_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="homi_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">BST260 Final Project Proposal</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Annie Guo </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 18, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="abstract-motivation-and-giving-some-indication-of-your-results" class="level1">
+<h1>Abstract (motivation and giving some indication of your results)</h1>
+</section>
+<section id="descriptive-statistics" class="level1">
+<h1>Descriptive Statistics</h1>
+<section id="cdc-homicide-mortality" class="level2">
+<h2 class="anchored" data-anchor-id="cdc-homicide-mortality">CDC Homicide Mortality</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dslabs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'dslabs' was built under R version 4.6.1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#View(murders)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(murders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   51 obs. of  5 variables:
+ $ state     : chr  "Alabama" "Alaska" "Arizona" "Arkansas" ...
+ $ abb       : chr  "AL" "AK" "AZ" "AR" ...
+ $ region    : Factor w/ 4 levels "Northeast","South",..: 2 4 4 2 4 4 1 2 2 2 ...
+ $ population: num  4779736 710231 6392017 2915918 37253956 ...
+ $ total     : num  135 19 232 93 1257 ...</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'dplyr'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:stats':
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>murders <span class="ot">&lt;-</span> murders <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">murder_rate =</span> total <span class="sc">/</span> population <span class="sc">*</span> <span class="dv">100000</span>) <span class="sc">|&gt;</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(murder_rate))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>top_murd <span class="ot">&lt;-</span> murders[[<span class="dv">6</span>]][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>top_state <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(murders[[<span class="dv">2</span>]][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>])</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(murders[[<span class="dv">2</span>]][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>], top_murd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           top_murd          
+ [1,] "DC" "16.4527531771264"
+ [2,] "LA" "7.7425810191619" 
+ [3,] "MO" "5.35989168009562"
+ [4,] "MD" "5.07486552472378"
+ [5,] "SC" "4.47532345562425"
+ [6,] "DE" "4.23193686841126"
+ [7,] "MI" "4.17862245083795"
+ [8,] "MS" "4.04408456585236"
+ [9,] "GA" "3.79032258064516"
+[10,] "AZ" "3.62952726815339"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(top_murd, <span class="at">names.arg=</span>top_state, <span class="at">xlab=</span><span class="st">"State"</span>, <span class="at">ylab=</span><span class="st">"Murder Rate"</span>, <span class="at">ylim=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homi_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>murders_pop <span class="ot">&lt;-</span> murders</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>murders_pop <span class="ot">&lt;-</span> murders_pop <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">population_prop=</span>population<span class="sc">/</span><span class="fu">sum</span>(population)) <span class="sc">|&gt;</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(population_prop))</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>top_pop <span class="ot">&lt;-</span> murders_pop[[<span class="dv">7</span>]][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>top_pop_state <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(murders_pop[[<span class="dv">2</span>]][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>])</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(murders_pop[[<span class="dv">2</span>]][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>], top_pop)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           top_pop             
+ [1,] "CA" "0.120226707808299" 
+ [2,] "TX" "0.0811502546205495"
+ [3,] "FL" "0.0635363853616559"
+ [4,] "NY" "0.0625373962172878"
+ [5,] "IL" "0.0414072707999066"
+ [6,] "PA" "0.0409933701672721"
+ [7,] "OH" "0.03723083517727"  
+ [8,] "GA" "0.0320140213151677"
+ [9,] "MI" "0.031896679599944" 
+[10,] "NC" "0.0307731004044778"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(top_pop, <span class="at">names.arg=</span>top_pop_state, <span class="at">xlab=</span><span class="st">"State"</span>, <span class="at">ylab=</span><span class="st">"Population Proportion"</span>, <span class="at">ylim=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="fl">0.2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homi_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">intersect</span>(murders[[<span class="dv">2</span>]][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>], murders_pop[[<span class="dv">2</span>]][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "MI" "GA"</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="analysis-of-association" class="level1">
+<h1>Analysis of Association</h1>
+<section id="poisson-regression" class="level2">
+<h2 class="anchored" data-anchor-id="poisson-regression">Poisson Regression</h2>
+<p>Having lived in Northeastern and Midwestern states within the United States, I am interested in whether murder rates differ between these two regions and thus ran a similar analysis to that in Problem Set 6 for these two regions. Northeastern states include New York, Pennsylvania, Massachusetts, Connecticut, and New Jersey. Midwestern states include Illinois, Indiana, Ohio, Michigan, and Wisconsin.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>northeast <span class="ot">&lt;-</span> murders <span class="sc">|&gt;</span> <span class="fu">filter</span>(abb<span class="sc">==</span><span class="st">"CT"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"NY"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"PA"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"MA"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"NJ"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>northeast_mr <span class="ot">&lt;-</span> <span class="fu">sum</span>(northeast<span class="sc">$</span>total) <span class="sc">/</span> <span class="fu">sum</span>(northeast<span class="sc">$</span>population) <span class="sc">*</span> <span class="dv">100000</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>northeast_mr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.814051</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>midwestern <span class="ot">&lt;-</span> murders <span class="sc">|&gt;</span> <span class="fu">filter</span>(abb<span class="sc">==</span><span class="st">"IL"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"IN"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"OH"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"MI"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"WI"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>midwestern_mr <span class="ot">&lt;-</span> <span class="fu">sum</span>(midwestern<span class="sc">$</span>total) <span class="sc">/</span> <span class="fu">sum</span>(midwestern<span class="sc">$</span>population) <span class="sc">*</span> <span class="dv">100000</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>midwestern_mr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.856431</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>NEMW <span class="ot">&lt;-</span> <span class="fu">rbind</span>(northeast, midwestern)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>NEMW_2 <span class="ot">&lt;-</span> NEMW <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">NEMWRegion =</span> <span class="fu">if_else</span>(abb<span class="sc">==</span><span class="st">"CT"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"NY"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"PA"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"MA"</span><span class="sc">|</span>abb<span class="sc">==</span><span class="st">"NJ"</span>, <span class="st">"northeast"</span>, <span class="st">"midwestern"</span>))</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>NEMW_2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           state abb        region population total murder_rate NEMWRegion
+1   Pennsylvania  PA     Northeast   12702379   457    3.597751  northeast
+2     New Jersey  NJ     Northeast    8791894   246    2.798032  northeast
+3    Connecticut  CT     Northeast    3574097    97    2.713972  northeast
+4       New York  NY     Northeast   19378102   517    2.667960  northeast
+5  Massachusetts  MA     Northeast    6547629   118    1.802179  northeast
+6       Michigan  MI North Central    9883640   413    4.178622 midwestern
+7       Illinois  IL North Central   12830632   364    2.836961 midwestern
+8           Ohio  OH North Central   11536504   310    2.687123 midwestern
+9        Indiana  IN North Central    6483802   142    2.190073 midwestern
+10     Wisconsin  WI North Central    5686986    97    1.705649 midwestern</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>lm_pois <span class="ot">=</span> <span class="fu">glm</span>(total <span class="sc">~</span> NEMWRegion<span class="dv">-1</span> <span class="sc">+</span> <span class="fu">offset</span>(<span class="fu">log</span>(population<span class="sc">/</span><span class="dv">100000</span>)),</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">family=</span><span class="st">"poisson"</span>, <span class="at">data=</span>NEMW_2)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lm_pois)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+glm(formula = total ~ NEMWRegion - 1 + offset(log(population/1e+05)), 
+    family = "poisson", data = NEMW_2)
+
+Coefficients:
+                     Estimate Std. Error z value Pr(&gt;|z|)    
+NEMWRegionmidwestern  1.04957    0.02746   38.22   &lt;2e-16 ***
+NEMWRegionnortheast   1.03463    0.02640   39.19   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 2329.47  on 10  degrees of freedom
+Residual deviance:  150.31  on  8  degrees of freedom
+AIC: 227.11
+
+Number of Fisher Scoring iterations: 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">confint</span>(lm_pois))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Waiting for profiling to be done...</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                        2.5 %   97.5 %
+NEMWRegionmidwestern 2.705430 3.012944
+NEMWRegionnortheast  2.670952 2.962168</code></pre>
+</div>
+</div>
+<hr>
+</section>
+<section id="inference-with-linear-model" class="level2">
+<h2 class="anchored" data-anchor-id="inference-with-linear-model">Inference with Linear Model</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># data acquisition</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(gunleg, <span class="at">package =</span> <span class="st">"finalproject"</span>)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>lawdat <span class="ot">&lt;-</span> gunleg</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>nd <span class="ot">=</span> lawdat</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="co"># `effdate` is a column with date values</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'lubridate'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:base':
+
+    date, intersect, setdiff, union</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>nd <span class="ot">=</span> nd <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">effdate=</span><span class="fu">ymd</span>(<span class="fu">paste</span>(Effective.Date.Year, Effective.Date.Month, Effective.Date.Day, <span class="at">sep=</span><span class="st">"-"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CDC Firearm Mortality</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Read and view the data</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(cdcfiremort, <span class="at">package =</span> <span class="st">"finalproject"</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>cdcmort <span class="ot">&lt;-</span> cdcfiremort</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="co">#View(cdcmort)</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'ggplot2' was built under R version 4.6.2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'tidyr' was built under R version 4.6.1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>meanmort <span class="ot">&lt;-</span> cdcmort <span class="sc">|&gt;</span> <span class="fu">group_by</span>(YEAR) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="fu">mean</span>(Death.Rate))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>cdcmort_murders <span class="ot">&lt;-</span> cdcmort <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">state=</span>Location) <span class="sc">|&gt;</span> <span class="fu">left_join</span>(murders, <span class="at">by=</span><span class="st">"state"</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>meanmort_3 <span class="ot">&lt;-</span> cdcmort_murders <span class="sc">|&gt;</span> <span class="fu">group_by</span>(YEAR, region) <span class="sc">|&gt;</span> <span class="fu">filter</span>(YEAR<span class="sc">!=</span><span class="dv">2005</span>) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">mean.rate=</span><span class="fu">mean</span>(Death.Rate)) <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">Year =</span> YEAR)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by YEAR and region.
+ℹ Output is grouped by YEAR.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(YEAR, region))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>meanmort_3 </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 44 × 3
+# Groups:   Year [11]
+    Year region        mean.rate
+   &lt;int&gt; &lt;fct&gt;             &lt;dbl&gt;
+ 1  2014 Northeast          6.62
+ 2  2014 South             13.8 
+ 3  2014 North Central     10.3 
+ 4  2014 West              12.7 
+ 5  2015 Northeast          6.92
+ 6  2015 South             15.1 
+ 7  2015 North Central     11.1 
+ 8  2015 West              14.0 
+ 9  2016 Northeast          6.97
+10  2016 South             16.0 
+# ℹ 34 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>nd_murders <span class="ot">&lt;-</span> nd <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">state=</span>State) <span class="sc">|&gt;</span> <span class="fu">left_join</span>(murders, <span class="at">by=</span><span class="st">"state"</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>permis_murd <span class="ot">&lt;-</span> nd_murders <span class="sc">|&gt;</span> <span class="fu">filter</span>(Effect<span class="sc">==</span><span class="st">"Permissive"</span>, effdate <span class="sc">&gt;=</span> <span class="fu">ymd</span>(<span class="st">"2014-01-01"</span>), effdate <span class="sc">&lt;</span> <span class="fu">ymd</span>(<span class="st">"2025-01-01"</span>)) <span class="sc">|&gt;</span> <span class="fu">count</span>(region, Effective.Date.Year, <span class="at">name=</span><span class="st">"permissive_murd"</span>) <span class="sc">|&gt;</span> <span class="fu">complete</span>(region, <span class="at">Effective.Date.Year =</span> <span class="dv">2014</span><span class="sc">:</span><span class="dv">2024</span>, <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">permissive_murd =</span> <span class="dv">0</span>)) <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">Year =</span> Effective.Date.Year)</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>permis_murd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 44 × 3
+   region     Year permissive_murd
+   &lt;fct&gt;     &lt;int&gt;           &lt;int&gt;
+ 1 Northeast  2014               1
+ 2 Northeast  2015               2
+ 3 Northeast  2016               0
+ 4 Northeast  2017               1
+ 5 Northeast  2018               0
+ 6 Northeast  2019               0
+ 7 Northeast  2020               0
+ 8 Northeast  2021               0
+ 9 Northeast  2022               4
+10 Northeast  2023               0
+# ℹ 34 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>restri_murd <span class="ot">&lt;-</span> nd_murders <span class="sc">|&gt;</span> <span class="fu">filter</span>(Effect<span class="sc">==</span><span class="st">"Restrictive"</span>, effdate <span class="sc">&gt;=</span> <span class="fu">ymd</span>(<span class="st">"2014-01-01"</span>), effdate <span class="sc">&lt;</span> <span class="fu">ymd</span>(<span class="st">"2025-01-01"</span>)) <span class="sc">|&gt;</span> <span class="fu">count</span>(region, Effective.Date.Year, <span class="at">name=</span><span class="st">"restrictive_murd"</span>) <span class="sc">|&gt;</span> <span class="fu">complete</span>(region, <span class="at">Effective.Date.Year =</span> <span class="dv">2014</span><span class="sc">:</span><span class="dv">2024</span>, <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">restrictive_murd =</span> <span class="dv">0</span>)) <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">Year =</span> Effective.Date.Year)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>restri_murd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 44 × 3
+   region     Year restrictive_murd
+   &lt;fct&gt;     &lt;int&gt;            &lt;int&gt;
+ 1 Northeast  2014                4
+ 2 Northeast  2015                3
+ 3 Northeast  2016                2
+ 4 Northeast  2017                0
+ 5 Northeast  2018               14
+ 6 Northeast  2019                9
+ 7 Northeast  2020                3
+ 8 Northeast  2021                3
+ 9 Northeast  2022                9
+10 Northeast  2023                6
+# ℹ 34 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>handgun_murd <span class="ot">&lt;-</span> nd_murders <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">HL =</span> Handguns.or.Long.Guns) <span class="sc">|&gt;</span> <span class="fu">filter</span>(HL <span class="sc">==</span><span class="st">"handgun"</span>, effdate <span class="sc">&gt;=</span> <span class="fu">ymd</span>(<span class="st">"2014-01-01"</span>), effdate <span class="sc">&lt;</span> <span class="fu">ymd</span>(<span class="st">"2025-01-01"</span>)) <span class="sc">|&gt;</span> <span class="fu">count</span>(region, Effective.Date.Year, <span class="at">name=</span><span class="st">"handgun_murd"</span>) <span class="sc">|&gt;</span> <span class="fu">complete</span>(region, <span class="at">Effective.Date.Year =</span> <span class="dv">2014</span><span class="sc">:</span><span class="dv">2024</span>, <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">handgun_murd =</span> <span class="dv">0</span>)) <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">Year =</span> Effective.Date.Year)</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>handgun_murd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 44 × 3
+   region     Year handgun_murd
+   &lt;fct&gt;     &lt;int&gt;        &lt;int&gt;
+ 1 Northeast  2014            0
+ 2 Northeast  2015            2
+ 3 Northeast  2016            0
+ 4 Northeast  2017            1
+ 5 Northeast  2018            2
+ 6 Northeast  2019            2
+ 7 Northeast  2020            0
+ 8 Northeast  2021            0
+ 9 Northeast  2022            7
+10 Northeast  2023            1
+# ℹ 34 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>pp_murd <span class="ot">&lt;-</span> nd_murders <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">LC =</span> Law.Class) <span class="sc">|&gt;</span> <span class="fu">filter</span>(LC <span class="sc">==</span><span class="st">"prohibited possessor"</span>, effdate <span class="sc">&gt;=</span> <span class="fu">ymd</span>(<span class="st">"2014-01-01"</span>), effdate <span class="sc">&lt;</span> <span class="fu">ymd</span>(<span class="st">"2025-01-01"</span>)) <span class="sc">|&gt;</span> <span class="fu">count</span>(region, Effective.Date.Year, <span class="at">name=</span><span class="st">"pp_murd"</span>) <span class="sc">|&gt;</span> <span class="fu">complete</span>(region, <span class="at">Effective.Date.Year =</span> <span class="dv">2014</span><span class="sc">:</span><span class="dv">2024</span>, <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">pp_murd =</span> <span class="dv">0</span>)) <span class="sc">|&gt;</span> <span class="fu">rename</span>(<span class="at">Year =</span> Effective.Date.Year)</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>pp_murd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 44 × 3
+   region     Year pp_murd
+   &lt;fct&gt;     &lt;int&gt;   &lt;int&gt;
+ 1 Northeast  2014       0
+ 2 Northeast  2015       2
+ 3 Northeast  2016       2
+ 4 Northeast  2017       0
+ 5 Northeast  2018       5
+ 6 Northeast  2019       4
+ 7 Northeast  2020       0
+ 8 Northeast  2021       0
+ 9 Northeast  2022       3
+10 Northeast  2023       3
+# ℹ 34 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>df_murd <span class="ot">&lt;-</span> meanmort_3 <span class="sc">|&gt;</span> <span class="fu">left_join</span>(restri_murd, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"Year"</span>)) <span class="sc">|&gt;</span> <span class="fu">left_join</span>(permis_murd, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"Year"</span>)) <span class="sc">|&gt;</span> <span class="fu">left_join</span>(handgun_murd, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"Year"</span>)) <span class="sc">|&gt;</span> <span class="fu">left_join</span>(pp_murd, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"Year"</span>)) <span class="sc">|&gt;</span>  <span class="fu">mutate</span>(<span class="at">restrictive_murd =</span> <span class="fu">replace_na</span>(restrictive_murd, <span class="dv">0</span>L), <span class="at">permissive_murd =</span> <span class="fu">replace_na</span>(permissive_murd, <span class="dv">0</span>L), <span class="at">handgun_murd =</span> <span class="fu">replace_na</span>(handgun_murd, <span class="dv">0</span>L), <span class="at">pp_murd =</span> <span class="fu">replace_na</span>(pp_murd, <span class="dv">0</span>L))</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>df_murd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 44 × 7
+# Groups:   Year [11]
+    Year region  mean.rate restrictive_murd permissive_murd handgun_murd pp_murd
+   &lt;int&gt; &lt;fct&gt;       &lt;dbl&gt;            &lt;int&gt;           &lt;int&gt;        &lt;int&gt;   &lt;int&gt;
+ 1  2014 Northe…      6.62                4               1            0       0
+ 2  2014 South       13.8                 1               4            2       1
+ 3  2014 North …     10.3                 3               0            0       2
+ 4  2014 West        12.7                14               1            5       5
+ 5  2015 Northe…      6.92                3               2            2       2
+ 6  2015 South       15.1                 8               4            4       5
+ 7  2015 North …     11.1                 0               2            2       0
+ 8  2015 West        14.0                 7               1            1       1
+ 9  2016 Northe…      6.97                2               0            0       2
+10  2016 South       16.0                 5               3            4       1
+# ℹ 34 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>murders_region <span class="ot">&lt;-</span> murders <span class="sc">|&gt;</span> <span class="fu">group_by</span>(region) <span class="sc">|&gt;</span> <span class="fu">summarise</span>( <span class="at">homicide_rate_2010 =</span> <span class="fu">sum</span>(total) <span class="sc">/</span> <span class="fu">sum</span>(population) <span class="sc">*</span> <span class="dv">100000</span>, <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>df_murd <span class="ot">&lt;-</span> df_murd <span class="sc">|&gt;</span> <span class="fu">left_join</span>(murders_region, <span class="at">by =</span> <span class="st">"region"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>lm_murd <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean.rate <span class="sc">~</span> restrictive_murd <span class="sc">+</span> permissive_murd <span class="sc">+</span> handgun_murd <span class="sc">+</span> pp_murd <span class="sc">+</span> homicide_rate_2010, <span class="at">data=</span>df_murd)</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lm_murd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = mean.rate ~ restrictive_murd + permissive_murd + 
+    handgun_murd + pp_murd + homicide_rate_2010, data = df_murd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-6.1755 -2.4434  0.5417  2.0486  5.7520 
+
+Coefficients:
+                   Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)         -4.4921     4.0872  -1.099 0.278663    
+restrictive_murd     0.4457     0.2051   2.173 0.036049 *  
+permissive_murd      0.7222     0.5367   1.346 0.186419    
+handgun_murd        -0.4181     0.5268  -0.794 0.432323    
+pp_murd             -0.6991     0.3389  -2.063 0.046027 *  
+homicide_rate_2010   5.5674     1.4618   3.808 0.000496 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 3.18 on 38 degrees of freedom
+Multiple R-squared:  0.4535,    Adjusted R-squared:  0.3816 
+F-statistic: 6.307 on 5 and 38 DF,  p-value: 0.0002364</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>lm_murd_2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean.rate <span class="sc">~</span> restrictive_murd <span class="sc">+</span> permissive_murd, <span class="at">data=</span>df_murd)</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lm_murd_2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = mean.rate ~ restrictive_murd + permissive_murd, 
+    data = df_murd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-7.9792 -3.0568  0.1823  2.2923  7.8354 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)      10.88810    1.09470   9.946 1.72e-12 ***
+restrictive_murd  0.09609    0.13128   0.732  0.46836    
+permissive_murd   1.07047    0.31689   3.378  0.00161 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 3.661 on 41 degrees of freedom
+Multiple R-squared:  0.2185,    Adjusted R-squared:  0.1804 
+F-statistic: 5.732 on 2 and 41 DF,  p-value: 0.006381</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("fixest")</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fixest)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'fixest' was built under R version 4.6.2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>fix_murd <span class="ot">&lt;-</span> <span class="fu">feols</span>(</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  mean.rate <span class="sc">~</span> permissive_murd <span class="sc">+</span> restrictive_murd <span class="sc">|</span> region <span class="sc">+</span> Year,</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_murd,</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">vcov =</span> <span class="sc">~</span>region</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fix_murd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>OLS estimation, Dep. Var.: mean.rate
+Observations: 44
+Fixed-effects: region: 4,  Year: 11
+Standard-errors: Clustered (region) 
+                  Estimate Std. Error   t value Pr(&gt;|t|) 
+permissive_murd   0.009127   0.038336  0.238082  0.82715 
+restrictive_murd -0.019159   0.010146 -1.888442  0.15539 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+RMSE: 0.601125     Adj. R2: 0.965281
+                 Within R2: 0.010235</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># accounts for state features that remain the same over time and changes across time in all states.  </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nlme)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'nlme'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:dplyr':
+
+    collapse</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>lme1 <span class="ot">=</span> <span class="fu">lme</span>(mean.rate <span class="sc">~</span> permissive_murd <span class="sc">+</span> restrictive_murd <span class="sc">+</span> <span class="fu">factor</span>(Year), <span class="at">random=</span><span class="sc">~</span><span class="dv">1</span><span class="sc">|</span>region, <span class="at">data=</span>df_murd)</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(lme1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Linear mixed-effects model fit by REML
+  Data: df_murd 
+       AIC      BIC    logLik
+  143.5529 165.0627 -56.77644
+
+Random effects:
+ Formula: ~1 | region
+        (Intercept)  Residual
+StdDev:    4.273202 0.7535593
+
+Fixed effects:  mean.rate ~ permissive_murd + restrictive_murd + factor(Year) 
+                     Value Std.Error DF   t-value p-value
+(Intercept)      10.949095 2.1828937 28  5.015863  0.0000
+permissive_murd   0.014915 0.0932185 28  0.160000  0.8740
+restrictive_murd -0.018878 0.0360794 28 -0.523224  0.6049
+factor(Year)2015  0.905485 0.5387023 28  1.680863  0.1039
+factor(Year)2016  1.447285 0.5389952 28  2.685153  0.0120
+factor(Year)2017  1.889038 0.5647081 28  3.345158  0.0024
+factor(Year)2018  1.950339 0.5524343 28  3.530445  0.0015
+factor(Year)2019  1.953191 0.5411240 28  3.609507  0.0012
+factor(Year)2020  3.509657 0.5454388 28  6.434557  0.0000
+factor(Year)2021  4.604347 0.5398314 28  8.529231  0.0000
+factor(Year)2022  4.010683 0.5454388 28  7.353132  0.0000
+factor(Year)2023  3.709151 0.5377560 28  6.897461  0.0000
+factor(Year)2024  2.898992 0.5361496 28  5.407057  0.0000
+ Correlation: 
+                 (Intr) prmss_ rstrc_ f(Y)2015 f(Y)2016 f(Y)2017 f(Y)2018
+permissive_murd  -0.063                                                  
+restrictive_murd -0.090 -0.017                                           
+factor(Year)2015 -0.119 -0.131  0.069                                    
+factor(Year)2016 -0.134 -0.003  0.151  0.499                             
+factor(Year)2017 -0.125 -0.211  0.259  0.511    0.505                    
+factor(Year)2018 -0.092 -0.038 -0.261  0.464    0.438    0.396           
+factor(Year)2019 -0.112  0.089 -0.151  0.465    0.464    0.408    0.511  
+factor(Year)2020 -0.133  0.214 -0.004  0.455    0.482    0.416    0.463  
+factor(Year)2021 -0.127 -0.089  0.135  0.509    0.508    0.518    0.444  
+factor(Year)2022 -0.106 -0.214  0.004  0.511    0.483    0.506    0.479  
+factor(Year)2023 -0.116 -0.131  0.036  0.509    0.495    0.504    0.474  
+factor(Year)2024 -0.122 -0.088  0.069  0.508    0.502    0.505    0.465  
+                 f(Y)2019 f(Y)2020 f(Y)2021 f(Y)2022 f(Y)2023
+permissive_murd                                              
+restrictive_murd                                             
+factor(Year)2015                                             
+factor(Year)2016                                             
+factor(Year)2017                                             
+factor(Year)2018                                             
+factor(Year)2019                                             
+factor(Year)2020  0.500                                      
+factor(Year)2021  0.458    0.463                             
+factor(Year)2022  0.462    0.432    0.501                    
+factor(Year)2023  0.471    0.456    0.505    0.512           
+factor(Year)2024  0.471    0.467    0.507    0.504    0.506  
+
+Standardized Within-Group Residuals:
+         Min           Q1          Med           Q3          Max 
+-1.959140029 -0.438955336 -0.007825623  0.352458603  2.047739113 
+
+Number of Observations: 44
+Number of Groups: 4 </code></pre>
+</div>
+</div>
+<hr>
+</section>
+<section id="tabicl-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="tabicl-prediction">TabICL prediction</h2>
+<p>Previously predictions were made for firearm mortality based on site-year data, which had a sample size of 561. Here, an attempt is made to predict firearm mortality based on region-year data with a sample size of about 44, with homicide mortality in 2010 provided by the murders dataset as an additional predictor.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("reticulate")</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reticulate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: package 'reticulate' was built under R version 4.6.2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">py_require</span>(<span class="fu">c</span>(<span class="st">"tabicl"</span>, <span class="st">"pandas"</span>))</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>pd <span class="ot">&lt;-</span> <span class="fu">import</span>(<span class="st">"pandas"</span>)</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>np <span class="ot">&lt;-</span> <span class="fu">import</span>(<span class="st">"numpy"</span>)</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>tabicl <span class="ot">&lt;-</span> <span class="fu">import</span>(<span class="st">"tabicl"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>pd <span class="ot">&lt;-</span> reticulate<span class="sc">::</span><span class="fu">import</span>(<span class="st">"pandas"</span>)</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>np <span class="ot">&lt;-</span> reticulate<span class="sc">::</span><span class="fu">import</span>(<span class="st">"numpy"</span>)</span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>train <span class="ot">&lt;-</span> df_murd <span class="sc">|&gt;</span> <span class="fu">filter</span>(Year <span class="sc">&lt;=</span> <span class="dv">2020</span>)</span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>test  <span class="ot">&lt;-</span> df_murd <span class="sc">|&gt;</span> <span class="fu">filter</span>(Year <span class="sc">&gt;=</span> <span class="dv">2021</span>)</span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a>X_train <span class="ot">&lt;-</span> train <span class="sc">|&gt;</span> <span class="fu">select</span>(region, Year, permissive_murd, restrictive_murd, handgun_murd, pp_murd)</span>
+<span id="cb69-8"><a href="#cb69-8" aria-hidden="true" tabindex="-1"></a>X_train_py <span class="ot">&lt;-</span> pd<span class="sc">$</span><span class="fu">DataFrame</span>(X_train)</span>
+<span id="cb69-9"><a href="#cb69-9" aria-hidden="true" tabindex="-1"></a>y_train <span class="ot">&lt;-</span> train<span class="sc">$</span>mean.rate</span>
+<span id="cb69-10"><a href="#cb69-10" aria-hidden="true" tabindex="-1"></a>y_train_py <span class="ot">&lt;-</span> np<span class="sc">$</span><span class="fu">array</span>(<span class="fu">as.numeric</span>(y_train), <span class="at">dtype =</span> <span class="st">"float64"</span>)</span>
+<span id="cb69-11"><a href="#cb69-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-12"><a href="#cb69-12" aria-hidden="true" tabindex="-1"></a>X_test <span class="ot">&lt;-</span> test <span class="sc">|&gt;</span> <span class="fu">select</span>(region, Year, permissive_murd, restrictive_murd, handgun_murd, pp_murd)</span>
+<span id="cb69-13"><a href="#cb69-13" aria-hidden="true" tabindex="-1"></a>X_test_py  <span class="ot">&lt;-</span> pd<span class="sc">$</span><span class="fu">DataFrame</span>(X_test)</span>
+<span id="cb69-14"><a href="#cb69-14" aria-hidden="true" tabindex="-1"></a>y_test <span class="ot">&lt;-</span> test<span class="sc">$</span>mean.rate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>tabicl_model <span class="ot">&lt;-</span> tabicl<span class="sc">$</span><span class="fu">TabICLRegressor</span>()</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>tabicl_model<span class="sc">$</span><span class="fu">fit</span>(X_train_py, y_train_py)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>TabICLRegressor()</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>tabicl_pred <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(tabicl_model<span class="sc">$</span><span class="fu">predict</span>(X_test_py))</span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>MAE  <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(y_test <span class="sc">-</span> tabicl_pred))</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>RMSE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((y_test <span class="sc">-</span> tabicl_pred)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>MAE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.177435</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>RMSE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.848422</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(tabicl_pred, y_test)</span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">a=</span><span class="dv">0</span>, <span class="at">b=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homi_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>r2_test <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>((y_test <span class="sc">-</span> tabicl_pred)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span></span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>((y_test <span class="sc">-</span> <span class="fu">mean</span>(y_test))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a>r2_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5654408</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>pd <span class="ot">&lt;-</span> reticulate<span class="sc">::</span><span class="fu">import</span>(<span class="st">"pandas"</span>)</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>np <span class="ot">&lt;-</span> reticulate<span class="sc">::</span><span class="fu">import</span>(<span class="st">"numpy"</span>)</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>train <span class="ot">&lt;-</span> df_murd <span class="sc">|&gt;</span> <span class="fu">filter</span>(Year <span class="sc">&lt;=</span> <span class="dv">2020</span>)</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>test  <span class="ot">&lt;-</span> df_murd <span class="sc">|&gt;</span> <span class="fu">filter</span>(Year <span class="sc">&gt;=</span> <span class="dv">2021</span>)</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a>X_train <span class="ot">&lt;-</span> train <span class="sc">|&gt;</span> <span class="fu">select</span>(region, Year, permissive_murd, restrictive_murd, handgun_murd, pp_murd, homicide_rate_2010)</span>
+<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a>X_train_py <span class="ot">&lt;-</span> pd<span class="sc">$</span><span class="fu">DataFrame</span>(X_train)</span>
+<span id="cb79-9"><a href="#cb79-9" aria-hidden="true" tabindex="-1"></a>y_train <span class="ot">&lt;-</span> train<span class="sc">$</span>mean.rate</span>
+<span id="cb79-10"><a href="#cb79-10" aria-hidden="true" tabindex="-1"></a>y_train_py <span class="ot">&lt;-</span> np<span class="sc">$</span><span class="fu">array</span>(<span class="fu">as.numeric</span>(y_train), <span class="at">dtype =</span> <span class="st">"float64"</span>)</span>
+<span id="cb79-11"><a href="#cb79-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-12"><a href="#cb79-12" aria-hidden="true" tabindex="-1"></a>X_test <span class="ot">&lt;-</span> test <span class="sc">|&gt;</span> <span class="fu">select</span>(region, Year, permissive_murd, restrictive_murd, handgun_murd, pp_murd, homicide_rate_2010)</span>
+<span id="cb79-13"><a href="#cb79-13" aria-hidden="true" tabindex="-1"></a>X_test_py  <span class="ot">&lt;-</span> pd<span class="sc">$</span><span class="fu">DataFrame</span>(X_test)</span>
+<span id="cb79-14"><a href="#cb79-14" aria-hidden="true" tabindex="-1"></a>y_test <span class="ot">&lt;-</span> test<span class="sc">$</span>mean.rate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>tabicl_model <span class="ot">&lt;-</span> tabicl<span class="sc">$</span><span class="fu">TabICLRegressor</span>()</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>tabicl_model<span class="sc">$</span><span class="fu">fit</span>(X_train_py, y_train_py)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>TabICLRegressor()</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>tabicl_pred <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(tabicl_model<span class="sc">$</span><span class="fu">predict</span>(X_test_py))</span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>MAE  <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(y_test <span class="sc">-</span> tabicl_pred))</span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>RMSE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((y_test <span class="sc">-</span> tabicl_pred)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a>MAE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.210562</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>RMSE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.759036</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(tabicl_pred, y_test)</span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">a=</span><span class="dv">0</span>, <span class="at">b=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="homi_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>r2_test <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>((y_test <span class="sc">-</span> tabicl_pred)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span></span>
+<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>((y_test <span class="sc">-</span> <span class="fu">mean</span>(y_test))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>r2_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.8342743</code></pre>
+</div>
+</div>
+<hr>
+<p>AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts:</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

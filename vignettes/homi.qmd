@@ -18,6 +18,7 @@ str(murders)
 ```
 
 ```{r}
+library(dplyr)
 murders <- murders |> mutate(murder_rate = total / population * 100000) |> arrange(desc(murder_rate))
 
 top_murd <- murders[[6]][1:10]
@@ -83,6 +84,16 @@ exp(confint(lm_pois))
 ------------------------------------------------------------------------
 
 ## Inference with Linear Model
+```{r}
+# data acquisition
+data(gunleg, package = "finalproject")
+lawdat <- gunleg
+nd = lawdat
+
+# `effdate` is a column with date values
+library(lubridate)
+nd = nd |> mutate(effdate=ymd(paste(Effective.Date.Year, Effective.Date.Month, Effective.Date.Day, sep="-")))
+```
 
 ```{r}
 # CDC Firearm Mortality
