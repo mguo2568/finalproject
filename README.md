@@ -1,12 +1,13 @@
-# finalproject
+# Associational Analysis on the Relationship between Changes in Gun Legislation, Firearm Mortality, and Homicide Mortality
 
-Instructions and template for projects for 2026 HSPH BST260
+![gun legislation photo](gun_leg_2.png)
+This project focuses on using statistical approaches to analyze the relationship between types of gun legislation change, homicide mortality, and firearm mortality. 
+The datasets investigated by this project include CDC Firearm Mortality, RAND Gun Legislation, and CDC Homicide Mortality.
 
-Your project will be a working GitHub pages site that presents your interpretation
-of features of public health datasets.
+![2024 firearm mortality plot](firearm_mort.png)
 
-Please see [instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html) to set up the infrastructure for your project and to learn about available datasets
+(Sources of photos: 
+https://rockinst.org/blog/biting-the-bullet-will-the-supreme-court-uphold-firearm-removal-laws-for-domestic-violence-abusers/
+https://www.lawcommentary.com/articles/san-jose-passes-first-gun-liability-insurance-law-in-the-country
+https://www.facebook.com/geoallday/posts/a-map-showing-firearm-mortality-across-us-states-in-2024-each-number-shows-death/1376907197918529/)
 
-Please see [project suggestion text](https://vjcitn.github.io/bst260project-template/articles/stubs.html) for
-some suggestions of how you might proceed with project work on selected datasets.  More content will be
-added to this page in the near future.
