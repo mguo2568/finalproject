@@ -1,10 +1,10 @@
 # Associational Analysis on the Relationship between Changes in Gun Legislation, Firearm Mortality, and Homicide Mortality
 
-![gun legislation photo](gun_leg_2.png)
+![Gun legislation photo](man/figures/gun_leg_2.png)
 This project focuses on using statistical approaches to analyze the relationship between types of gun legislation change, homicide mortality, and firearm mortality. 
 The datasets investigated by this project include CDC Firearm Mortality, RAND Gun Legislation, and CDC Homicide Mortality.
 
-![2024 firearm mortality plot](firearm_mort.png)
+![2024 firearm mortality plot](man/figures/firearm_mort.png)
 
 (Sources of photos: 
 https://rockinst.org/blog/biting-the-bullet-will-the-supreme-court-uphold-firearm-removal-laws-for-domestic-violence-abusers/
