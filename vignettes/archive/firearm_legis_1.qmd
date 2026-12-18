@@ -1,0 +1,150 @@
+---
+title: "BST260 Final Project Proposal"
+author: "Annie Guo"
+date: 2026-11-18
+recipient: "BST260 Teaching Team, Fall 2026"
+---
+
+# Abstract (motivation and giving some indication of your results)
+
+# CDC Firearm Mortality
+
+```{r}
+# CDC Firearm Mortality
+# Read and view the data
+data(cdcfiremort, package = "finalproject")
+cdcmort <- cdcfiremort
+#View(cdcmort)
+str(cdcmort)
+```
+
+```{r}
+library(ggplot2)
+library(dplyr)
+meanmort <- cdcmort |> group_by(YEAR) |> summarise(mean(Death.Rate))
+meanmort
+```
+
+```{r}
+plot(unique(cdcmort$YEAR), meanmort[[2]], ylim=c(0,20), xlab="Year", ylab="Average Firearm Mortality Rate")
+```
+```{r}
+meanmort_2 <- cdcmort |> group_by(YEAR) |> filter(YEAR!=2005) |> summarise(n=mean(Death.Rate)) |> pull(n)
+meanmort_2
+```
+
+# RAND Gun Legislation
+
+```{r}
+# data acquisition
+data(gunleg, package = "finalproject")
+lawdat <- gunleg
+nd = lawdat
+```
+
+```{r}
+# `effdate` is a column with date values
+library(lubridate)
+nd = nd |> mutate(effdate=ymd(paste(Effective.Date.Year, Effective.Date.Month, Effective.Date.Day, sep="-")))
+```
+
+```{r}
+#View(nd)
+str(nd)
+```
+
+```{r}
+any(is.na(nd$Effect))
+```
+
+```{r}
+library(plotly)
+g1 = ggplot(nd |> filter(Effect=="Permissive", effdate > ymd("2005-01-01")), 
+   aes(x=effdate, text=paste(State,Law.Class))) + geom_histogram(binwidth=365) +
+   ggtitle("Counts of permissive legislative changes after 2005")
+ggplotly(g1)
+```
+
+```{r}
+library(plotly)
+g2 = ggplot(nd |> filter(Effect=="Restrictive", effdate > ymd("2005-01-01")), 
+   aes(x=effdate, text=paste(State,Law.Class))) + geom_histogram(binwidth=365) +
+   ggtitle("Counts of restrictive legislative changes after 2005")
+ggplotly(g2)
+```
+
+```{r}
+permis <- nd |> filter(Effect=="Permissive", effdate > ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> group_by(Effective.Date.Year) |> count(Effect) |> pull(n)
+permis
+
+restri <- nd |> filter(Effect=="Restrictive", effdate > ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> group_by(Effective.Date.Year) |> count(Effect) |> pull(n)
+restri
+```
+
+# Statistical Analysis
+```{r}
+lm1 <- lm(meanmort_2 ~ permis)
+summary(lm1)
+plot(lm1)
+```
+```{r}
+lm2 <- lm(meanmort_2 ~ restri)
+summary(lm2)
+```
+```{r}
+lm3 <- lm(meanmort_2 ~ permis + restri)
+summary(lm3)
+```
+```{r}
+cor.test(permis, meanmort_2,
+         method = "spearman", exact = FALSE)
+```
+```{r}
+cor.test(restri, meanmort_2,
+         method = "spearman", exact = FALSE)
+```
+
+------------------------------------------------------------------------
+
+AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts: 
+
+“how to fix the following code:” (need to add "wb" to indicate binary mode for Windows computer)
+
+r data acquisition if (!requireNamespace("readxl")) install.packages("readxl") library(readxl) if (!exists("lawdat")) { download.file("https://tinyurl.com/randgunlaw", (tf \<- tempfile())) lawdat = read_xlsx(tf, 2) } “I got this error:”
+
+text Error in utils::unzip(zip_path, list = TRUE) : error -103 with zipfile in unzGetCurrentFileInfo “can you help debug this: Warning: package ‘readxl’ is in use and will not be installed”
+
+“why does this path not exist: cdcmort \<-  readxl::read_xlsx("D:/finalproject/vignettes/firearm_mortality_by_state")” (this is a CSV, not xslx, and should not read data like this anyway)
+
+“if I have a vector that is the weight of each state, and I have another vector that is the death rate of each state, how can I calculated the weighted average death rate?” (did not make use of this)
+
+“how can I make this one vector with multiple elements: as.vector(unique(cdcmort\$YEAR))” (this is already a vector)
+
+“what about the following, why does it say they have different lengths: as.vector(meanmort\[2\])” (for this and below, need to use meanmort[[2]] to obtain a vector, otherwise get a dataframe)
+
+“which function in R should I use if I want a bar graph with x and y specified by me” (learned that I should use barplot)
+
+“how to fix this error” — with a screenshot showing this code:
+
+r murders \<- murders \|\> mutate(murder_rate = total / population \* 100000) \|\> arrange(desc(murder_rate))
+
+top_murd \<- murders\[\[6\]\]\[1:10\] top_state \<- as.factor(murders\[\[2\]\]\[1:10\]) barplot(top_murd, top_state, xlab="State", ylab="Murder Rate") “can I add data labels to the graph”
+(did not make use of this)
+
+“how to fix this code:” — with a screenshot showing:
+
+r plot(top_murd, names.arg=top_state, xlab="State", ylab="Murder Rate", ylim=c(0,20), type="b") “why are these line segements” — with a screenshot showing:
+
+r plot(top_state, top_murd, xlab="State", ylab="Murder Rate", ylim=c(0,20), type="b") “if I have two vectors, how to find the overlapping elements”
+
+“the U.S. has 50 states and 1 special district of DC?”
+
+“I have the death rates of different years in my dataset (numerical), this is considered as continuous data?”
+
+“in the relationship between firearm mortality rate within the U.S. and number of permissive / restrictive gun laws, what can be potential confounders”
+
+“what about for a country level project?”
+
+“what is wrong with this code:”
+
+r library(ggplot2) meanmort \<- (cdcmort \|\> mutate(Population=Deaths./Death.Rate) \|\> group_by(YEAR) \|\> summarise(sum(Deaths.)/sum(Population))) meanmort

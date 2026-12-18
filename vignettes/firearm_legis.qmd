@@ -1,0 +1,267 @@
+---
+title: "BST260 Final Project Proposal"
+author: "Annie Guo"
+date: 2026-11-18
+recipient: "BST260 Teaching Team, Fall 2026"
+---
+
+# Abstract (motivation and giving some indication of your results)
+
+# Descriptive Statistics
+
+## CDC Firearm Mortality
+
+```{r}
+# CDC Firearm Mortality
+# Read and view the data
+data(cdcfiremort, package = "finalproject")
+cdcmort <- cdcfiremort
+#View(cdcmort)
+str(cdcmort)
+```
+
+```{r}
+library(ggplot2)
+library(dplyr)
+meanmort <- cdcmort |> group_by(YEAR) |> summarise(mean(Death.Rate))
+meanmort
+```
+
+```{r}
+plot(unique(cdcmort$YEAR), meanmort[[2]], ylim=c(0,20), xlab="Year", ylab="Average Firearm Mortality Rate")
+```
+
+## RAND Gun Legislation
+
+```{r}
+# data acquisition
+data(gunleg, package = "finalproject")
+lawdat <- gunleg
+nd = lawdat
+```
+
+```{r}
+# `effdate` is a column with date values
+library(lubridate)
+nd = nd |> mutate(effdate=ymd(paste(Effective.Date.Year, Effective.Date.Month, Effective.Date.Day, sep="-")))
+```
+
+```{r}
+#View(nd)
+str(nd)
+```
+
+```{r}
+any(is.na(nd$Effect))
+```
+
+```{r}
+library(plotly)
+g1 = ggplot(nd |> filter(Effect=="Permissive", effdate > ymd("2005-01-01")), 
+   aes(x=effdate, text=paste(State,Law.Class))) + geom_histogram(binwidth=365) +
+   ggtitle("Counts of permissive legislative changes after 2005")
+ggplotly(g1)
+```
+
+```{r}
+library(plotly)
+g2 = ggplot(nd |> filter(Effect=="Restrictive", effdate > ymd("2005-01-01")), 
+   aes(x=effdate, text=paste(State,Law.Class))) + geom_histogram(binwidth=365) +
+   ggtitle("Counts of restrictive legislative changes after 2005")
+ggplotly(g2)
+```
+
+# Data Preparation
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(lubridate)
+permis <- nd |> filter(Effect=="Permissive", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(State, Effective.Date.Year) |> complete(State, Effective.Date.Year = 2014:2024, fill = list(n = 0)) |> rename(Year = Effective.Date.Year)
+permis
+```
+
+```{r}
+restri <- nd |> filter(Effect=="Restrictive", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(State, Effective.Date.Year) |> complete(State, Effective.Date.Year = 2014:2024, fill = list(n = 0)) |> rename(Year = Effective.Date.Year)
+restri
+```
+
+```{r}
+meanmort_2 <- cdcmort |> group_by(YEAR, Location) |> filter(YEAR!=2005) |> summarise(mean.rate=mean(Death.Rate)) |> rename(State = Location) |> rename(Year = YEAR)
+meanmort_2
+```
+
+```{r}
+handgun <- nd |> rename(HL = Handguns.or.Long.Guns) |> filter(HL =="handgun", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(State, Effective.Date.Year) |> complete(State, Effective.Date.Year = 2014:2024, fill = list(n = 0)) |> rename(Year = Effective.Date.Year)
+handgun
+```
+
+```{r}
+pp <- nd |> rename(LC = Law.Class) |> filter(LC =="prohibited possessor", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(State, Effective.Date.Year) |> complete(State, Effective.Date.Year = 2014:2024, fill = list(n = 0)) |> rename(Year = Effective.Date.Year)
+pp
+```
+
+```{r}
+df <- meanmort_2 |> left_join(restri, by = c("State", "Year")) |> left_join(permis, by = c("State", "Year")) |> left_join(handgun, by = c("State", "Year")) |> left_join(pp, by = c("State", "Year")) |> rename(restrictive=n.x, permissive=n.y, mean.mort.rate=mean.rate, handgun=n.x.x, pp=n.y.y) |>  mutate(permissive = replace_na(permissive, 0L), restrictive = replace_na(restrictive, 0L), handgun = replace_na(handgun, 0L), pp = replace_na(pp, 0L))
+df
+```
+
+# Analysis of Association
+
+## Inference
+
+```{r}
+lm1 <- lm(mean.mort.rate ~ permissive, data=df)
+summary(lm1)
+```
+
+```{r}
+plot(lm1)
+```
+
+```{r}
+lm2 <- lm(mean.mort.rate ~ restrictive, data=df)
+summary(lm2)
+```
+
+```{r}
+plot(lm2)
+```
+
+```{r}
+lm3 <- lm(mean.mort.rate ~ restrictive + permissive, data=df)
+summary(lm3)
+```
+
+```{r}
+lm4 <- lm(mean.mort.rate ~ restrictive * permissive, data=df)
+summary(lm4)
+```
+
+```{r}
+lm5 <- lm(mean.mort.rate ~ restrictive + permissive + handgun + pp, data=df)
+summary(lm5)
+```
+
+```{r}
+# install.packages("fixest")
+library(fixest)
+
+lm6 <- feols(
+  mean.mort.rate ~ permissive + restrictive | State + Year,
+  data = df,
+  vcov = ~State
+)
+summary(lm6)
+
+# accounts for state features that remain the same over time and changes across time in all states.  
+```
+
+```{r}
+cor.test(df$mean.mort.rate, df$permissive,
+         method = "spearman", exact = FALSE)
+```
+
+```{r}
+cor.test(df$mean.mort.rate, df$restrictive,
+         method = "spearman", exact = FALSE)
+```
+
+------------------------------------------------------------------------
+
+## Prediction - cite TabICL, lab work
+
+```{r}
+# install.packages("reticulate")
+library(reticulate)
+py_require(c("tabicl", "pandas"))
+pd <- import("pandas")
+np <- import("numpy")
+tabicl <- import("tabicl")
+```
+
+```{r}
+pd <- reticulate::import("pandas")
+np <- reticulate::import("numpy")
+
+df <- df |> mutate(State = as.factor(State))
+
+train <- df |> filter(Year <= 2020)
+test  <- df |> filter(Year >= 2021)
+
+X_train <- train |> select(State, Year, permissive, restrictive, handgun, pp)
+X_train_py <- pd$DataFrame(X_train)
+y_train <- train$mean.mort.rate
+y_train_py <- np$array(as.numeric(y_train), dtype = "float64")
+
+X_test <- test |> select(State, Year, permissive, restrictive, handgun, pp)
+X_test_py  <- pd$DataFrame(X_test)
+y_test <- test$mean.mort.rate
+```
+
+```{r}
+tabicl_model <- tabicl$TabICLRegressor()
+tabicl_model$fit(X_train_py, y_train_py)
+
+tabicl_pred <- as.numeric(tabicl_model$predict(X_test_py))
+
+MAE  <- mean(abs(y_test - tabicl_pred))
+RMSE <- sqrt(mean((y_test - tabicl_pred)^2))
+MAE
+RMSE
+```
+
+```{r}
+plot(tabicl_pred, y_test)
+abline(a=0, b=1)
+```
+
+```{r}
+r2_test <- 1 - sum((y_test - tabicl_pred)^2) /
+  sum((y_test - mean(y_test))^2)
+r2_test
+```
+
+------------------------------------------------------------------------
+
+AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts:
+
+“how to fix the following code:” (need to add "wb" to indicate binary mode for Windows computer)
+
+r data acquisition if (!requireNamespace("readxl")) install.packages("readxl") library(readxl) if (!exists("lawdat")) { download.file("https://tinyurl.com/randgunlaw", (tf \<- tempfile())) lawdat = read_xlsx(tf, 2) } “I got this error:”
+
+text Error in utils::unzip(zip_path, list = TRUE) : error -103 with zipfile in unzGetCurrentFileInfo “can you help debug this: Warning: package ‘readxl’ is in use and will not be installed”
+
+“why does this path not exist: cdcmort \<- readxl::read_xlsx("D:/finalproject/vignettes/firearm_mortality_by_state")” (this is a CSV, not xslx, and should not read data like this anyway)
+
+“if I have a vector that is the weight of each state, and I have another vector that is the death rate of each state, how can I calculated the weighted average death rate?” (did not make use of this)
+
+“how can I make this one vector with multiple elements: as.vector(unique(cdcmort\$YEAR))” (this is already a vector)
+
+“what about the following, why does it say they have different lengths: as.vector(meanmort\[2\])” (for this and below, need to use meanmort\[\[2\]\] to obtain a vector, otherwise get a dataframe)
+
+“which function in R should I use if I want a bar graph with x and y specified by me” (learned that I should use barplot)
+
+“how to fix this error” — with a screenshot showing this code:
+
+r murders \<- murders \|\> mutate(murder_rate = total / population \* 100000) \|\> arrange(desc(murder_rate))
+
+top_murd \<- murders\[\[6\]\]\[1:10\] top_state \<- as.factor(murders\[\[2\]\]\[1:10\]) barplot(top_murd, top_state, xlab="State", ylab="Murder Rate") “can I add data labels to the graph” (did not make use of this)
+
+“how to fix this code:” — with a screenshot showing:
+
+r plot(top_murd, names.arg=top_state, xlab="State", ylab="Murder Rate", ylim=c(0,20), type="b") “why are these line segements” — with a screenshot showing:
+
+r plot(top_state, top_murd, xlab="State", ylab="Murder Rate", ylim=c(0,20), type="b") “if I have two vectors, how to find the overlapping elements”
+
+“the U.S. has 50 states and 1 special district of DC?”
+
+“I have the death rates of different years in my dataset (numerical), this is considered as continuous data?”
+
+“in the relationship between firearm mortality rate within the U.S. and number of permissive / restrictive gun laws, what can be potential confounders”
+
+“what about for a country level project?”
+
+“what is wrong with this code:”
+
+r library(ggplot2) meanmort \<- (cdcmort \|\> mutate(Population=Deaths./Death.Rate) \|\> group_by(YEAR) \|\> summarise(sum(Deaths.)/sum(Population))) meanmort

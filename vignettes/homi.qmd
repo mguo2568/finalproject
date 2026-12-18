@@ -1,0 +1,51 @@
+---
+title: "BST260 Final Project Proposal"
+author: "Annie Guo"
+date: 2026-11-18
+recipient: "BST260 Teaching Team, Fall 2026"
+---
+
+# Abstract (motivation and giving some indication of your results)
+
+# CDC Homicide Mortality
+
+```{r}
+library(dslabs)
+#View(murders)
+str(murders)
+```
+
+```{r}
+murders <- murders |> mutate(murder_rate = total / population * 100000) |> arrange(desc(murder_rate))
+
+top_murd <- murders[[6]][1:10]
+top_state <- as.factor(murders[[2]][1:10])
+
+cbind(murders[[2]][1:10], top_murd)
+```
+
+```{r}
+barplot(top_murd, names.arg=top_state, xlab="State", ylab="Murder Rate", ylim=c(0,20))
+```
+
+```{r}
+murders_pop <- murders
+murders_pop <- murders_pop |> mutate(population_prop=population/sum(population)) |> arrange(desc(population_prop))
+
+top_pop <- murders_pop[[7]][1:10]
+top_pop_state <- as.factor(murders_pop[[2]][1:10])
+
+cbind(murders_pop[[2]][1:10], top_pop)
+```
+
+```{r}
+barplot(top_pop, names.arg=top_pop_state, xlab="State", ylab="Population Proportion", ylim=c(0,0.2))
+```
+
+```{r}
+intersect(murders[[2]][1:10], murders_pop[[2]][1:10])
+```
+
+------------------------------------------------------------------------
+
+AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts:
