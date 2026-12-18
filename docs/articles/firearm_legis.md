@@ -1,6 +1,17 @@
 # Fire Arm Mortality and Gun Legislation
 
-## Abstract (motivation and giving some indication of your results)
+## Abstract
+
+Having been raised in a country that does not allow civilians to carry
+guns and recently watched the TV series, “The Blacklist”, I am
+interested in using quantitative approaches to explore the relationship
+between firearm mortality and gun-related legislative changes. After
+some initial exploratory data analysis, I used regression and machine
+learning methods to explore possible associational relationships.
+Significant linear relationship was found between the number of
+restrictive legislative changes and firearm mortality, and the tabular
+foundation model, TabICL, achieved decent accuracy for predicting
+firearm mortality based on a number of predictors in the RAND dataset.
 
 ## Descriptive Statistics
 
@@ -963,7 +974,14 @@ rates is about 0.899. This illustrates that the model is effective at
 predicting firearm mortality, though more model evaluations on a variety
 of datasets should be conducted.
 
-Limitations:
+Limitations: A greater sample size is needed to assess the association
+between the annual mean firearm mortality rate and legislative changes.
+A larger number of covariates (possibly confounders) can also be
+explored to adjust for and find other significant relationships. Despite
+the great predictive ability shown by the TabICL model, the model’s
+structure makes it rather difficult to interpret and possible to
+overfit. Other statistical regression and machine learning approaches
+can be implemented to compare and improve the prediction results.
 
 ------------------------------------------------------------------------
 
