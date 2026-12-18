@@ -22,7 +22,7 @@ cdcmort <- cdcfiremort
 #View(cdcmort)
 str(cdcmort)
 ```
-
+Since the source suggests that the death rates have been adjusted by population size and age, average death rate of each year is calculated as the mean of the states' death rates in a given year. 
 ```{r}
 library(ggplot2)
 library(dplyr)
@@ -30,6 +30,8 @@ meanmort <- cdcmort |> group_by(YEAR) |> summarise(mean(Death.Rate))
 meanmort
 ```
 
+
+There is missing data between 2006 and 2013. For 2016 and beyond, there is an overall decreasing trend in average firearm mortality rate in the United States. 
 ```{r}
 plot(unique(cdcmort$YEAR), meanmort[[2]], ylim=c(0,20), xlab="Year", ylab="Average Firearm Mortality Rate")
 ```
@@ -54,10 +56,12 @@ nd = nd |> mutate(effdate=ymd(paste(Effective.Date.Year, Effective.Date.Month, E
 str(nd)
 ```
 
+No observation has missing data in the effect (permissive or restrictive) of the law. 
 ```{r}
 any(is.na(nd$Effect))
 ```
 
+Based on the histogram, the number of permissive legislative changes first decreased, then increased, and then decreased approximately during the period of 2014 to 2024.  
 ```{r}
 library(plotly)
 g1 = ggplot(nd |> filter(Effect=="Permissive", effdate > ymd("2005-01-01")), 
@@ -66,6 +70,7 @@ g1 = ggplot(nd |> filter(Effect=="Permissive", effdate > ymd("2005-01-01")),
 ggplotly(g1)
 ```
 
+Based on visual inspection there are some fluctuations in the number of restrictive legislative changes during 2014 to 2024. More rigorous statistical analysis is required to further investigate the trends of legislative changes and their associations with other variables. 
 ```{r}
 library(plotly)
 g2 = ggplot(nd |> filter(Effect=="Restrictive", effdate > ymd("2005-01-01")), 
@@ -75,7 +80,7 @@ ggplotly(g2)
 ```
 
 # Data Preparation
-
+I initially regressed the 11 mean firearm death rates between 2014 and 2024 on the number of permissive and restrictive legislative changes. I then realized that a sample size of 10 may be too small to draw any meaningful conclusions. Therefore, I used various dplyr functions below to create a dataset that contains, by state and year, number of permissive legislative changes, number of restrictive legislative changes, firearm death rate, number of laws regarding handgun, and the number of law classes counted as prohibited processor. According to a brief online research, hand guns are more closely related to firearm mortality compared to long guns. Meanwhile, based on a quick side calculation in the R Console, prohibited processor is the most common law class for the time period between 2014 and 2024. 
 ```{r}
 library(dplyr)
 library(tidyr)
@@ -112,20 +117,23 @@ df
 # Analysis of Association
 
 ## Inference
-
+In this section, a number of linear models are used to assess the association between firearm mortality and the predictor variables in the `df` dataset.  
 ```{r}
 lm1 <- lm(mean.mort.rate ~ permissive, data=df)
 summary(lm1)
 ```
+The association between the number of permissive legislative changes and firearm mortality is not statistically significant (p-value of 0.128 greater than 0.05) when `permissive` is the only predictor in the model. 
 
 ```{r}
 plot(lm1)
 ```
+The number of legislative changes here are not truly continuous. Also, there is some but not severe deviation from the normality assumption based on the QQ plot. 
 
 ```{r}
 lm2 <- lm(mean.mort.rate ~ restrictive, data=df)
 summary(lm2)
 ```
+The association between the number of restrictive legislative changes and firearm mortality is statistically significant (p-value of 0.00017 smaller than 0.05) when `restrictive` is the only predictor in the model. For one increase in the number of restrictive legislative changes, firearm mortality is expected to decrease by about 0.8 on average, according to this sample data. 
 
 ```{r}
 plot(lm2)
@@ -135,16 +143,19 @@ plot(lm2)
 lm3 <- lm(mean.mort.rate ~ restrictive + permissive, data=df)
 summary(lm3)
 ```
+When we include both the numbers of restrictive and permissive legislative changes in the linear model, `restrictive` is still significant at the 0.05 level, while `permissive` is significant at the 0.1 level. 
 
 ```{r}
 lm4 <- lm(mean.mort.rate ~ restrictive * permissive, data=df)
 summary(lm4)
 ```
+There seems to be no interaction between the number of permissive legislative changes and the number of restrictive legislative changes, since the p-value for the interaction term is 0.867370, which is greater than the alpha significance level of 0.05. 
 
 ```{r}
 lm5 <- lm(mean.mort.rate ~ restrictive + permissive + handgun + pp, data=df)
 summary(lm5)
 ```
+It seems that `handgun` and `pp` are not very helpful for explaining the variations in firearm mortality. 
 
 ```{r}
 # install.packages("fixest")
@@ -159,6 +170,7 @@ summary(lm6)
 
 # accounts for state features that remain the same over time and changes across time in all states.  
 ```
+lm6 is an alternative linear model suggested by AI. After adjusting for state features that remain the same over time and changes across time in all states, the numbers of permissive and restrictive legislative changes are not associated with firearm mortality in a significant way. 
 
 ```{r}
 cor.test(df$mean.mort.rate, df$permissive,
@@ -169,16 +181,25 @@ cor.test(df$mean.mort.rate, df$permissive,
 cor.test(df$mean.mort.rate, df$restrictive,
          method = "spearman", exact = FALSE)
 ```
+There is statistically significant correlation between firearm mortality and the number of restrictive legislative changes. This result aligns with the output from the linear models above. 
 
 ```{r}
 library(nlme)
 lme1 = lme(mean.mort.rate ~ permissive + restrictive + factor(Year), random=~1|State, data=df)
 summary(lme1)
 ```
+Taken into account the fact that data obtained repeatedly from a state can be correlated, I also tried the lme function above. One can see that the numbers of permissive and restrictive legislative changes are not significantly associated with firearm mortality from the output. 
 
+```{r}
+library(emmeans)
+emmeans(lme1, ~permissive)
+emmeans(lme1, ~restrictive)
+emmeans(lme1, ~Year)
+```
 ------------------------------------------------------------------------
 
-## Prediction - cite TabICL, lab work
+## Prediction
+My research projects with Dr. Duan and Dr. Hejazi at Harvard Chan this semester both involved using tabular foundation models in Python for prediction tasks. After creating the dataset above, I was inspired to implement a tabular foundation model to predict firearm mortality, since the data is also in tabular format. I discovered that there are some frictions with implementing a TabICL model in R, as subsets of the dataset had to be changed into a python-like format below. 
 
 ```{r}
 # install.packages("reticulate")
@@ -189,6 +210,7 @@ np <- import("numpy")
 tabicl <- import("tabicl")
 ```
 
+Data from 2014 to 2020 is used for training, while data from 2021 to 2024 is used for testing. Predictors include state, year, number of permissive legal changes, number of restrictive legal changes, number of laws regarding handguns, and the number of law classes counted as prohibited processor.  
 ```{r}
 pd <- reticulate::import("pandas")
 np <- reticulate::import("numpy")
@@ -208,6 +230,7 @@ X_test_py  <- pd$DataFrame(X_test)
 y_test <- test$mean.mort.rate
 ```
 
+A pretrained TabICL regressor is used as a basis for fine-tuning the model. The trained model is used to predict firearm mortality from predictors in the test set. Model evaluation metrics include MAE and RMSE. The output shows an MAE of 1.402164 and an RMSE of 2.015408. 
 ```{r}
 tabicl_model <- tabicl$TabICLRegressor()
 tabicl_model$fit(X_train_py, y_train_py)
@@ -230,6 +253,9 @@ r2_test <- 1 - sum((y_test - tabicl_pred)^2) /
   sum((y_test - mean(y_test))^2)
 r2_test
 ```
+The adjusted R squared between true and predicted firearm mortality rates is about 0.899. This illustrates that the model is effective at predicting firearm mortality, though more model evaluations on a variety of datasets should be conducted. 
+
+Limitations: 
 
 ------------------------------------------------------------------------
 
