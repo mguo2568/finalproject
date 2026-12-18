@@ -6,6 +6,8 @@
 
 ### CDC Firearm Mortality
 
+Code
+
 ``` r
 
 # CDC Firearm Mortality
@@ -23,12 +25,16 @@ str(cdcmort)
      $ Deaths.   : int  1212 182 1331 638 2853 961 224 123 148 3191 ...
      $ URL       : chr  "/nchs/state-stats/states/al.html" "/nchs/state-stats/states/ak.html" "/nchs/state-stats/states/az.html" "/nchs/state-stats/states/ar.html" ...
 
+Code
+
 ``` r
 
 library(ggplot2)
 ```
 
     Warning: package 'ggplot2' was built under R version 4.6.2
+
+Code
 
 ``` r
 
@@ -44,6 +50,8 @@ library(dplyr)
     The following objects are masked from 'package:base':
 
         intersect, setdiff, setequal, union
+
+Code
 
 ``` r
 
@@ -67,6 +75,8 @@ meanmort
     11  2023               15.5
     12  2024               14.6
 
+Code
+
 ``` r
 
 plot(unique(cdcmort$YEAR), meanmort[[2]], ylim=c(0,20), xlab="Year", ylab="Average Firearm Mortality Rate")
@@ -76,6 +86,8 @@ plot(unique(cdcmort$YEAR), meanmort[[2]], ylim=c(0,20), xlab="Year", ylab="Avera
 
 ### RAND Gun Legislation
 
+Code
+
 ``` r
 
 # data acquisition
@@ -83,6 +95,8 @@ data(gunleg, package = "finalproject")
 lawdat <- gunleg
 nd = lawdat
 ```
+
+Code
 
 ``` r
 
@@ -96,10 +110,14 @@ library(lubridate)
 
         date, intersect, setdiff, union
 
+Code
+
 ``` r
 
 nd = nd |> mutate(effdate=ymd(paste(Effective.Date.Year, Effective.Date.Month, Effective.Date.Day, sep="-")))
 ```
+
+Code
 
 ``` r
 
@@ -133,12 +151,16 @@ str(nd)
      $ Discrepancies                            : chr  "" "" "" "" ...
      $ effdate                                  : Date, format: "1978-01-01" "1994-10-01" ...
 
+Code
+
 ``` r
 
 any(is.na(nd$Effect))
 ```
 
     [1] FALSE
+
+Code
 
 ``` r
 
@@ -161,6 +183,8 @@ library(plotly)
 
         layout
 
+Code
+
 ``` r
 
 g1 = ggplot(nd |> filter(Effect=="Permissive", effdate > ymd("2005-01-01")), 
@@ -168,6 +192,8 @@ g1 = ggplot(nd |> filter(Effect=="Permissive", effdate > ymd("2005-01-01")),
    ggtitle("Counts of permissive legislative changes after 2005")
 ggplotly(g1)
 ```
+
+Code
 
 ``` r
 
@@ -180,6 +206,8 @@ ggplotly(g2)
 
 ## Data Preparation
 
+Code
+
 ``` r
 
 library(dplyr)
@@ -187,6 +215,8 @@ library(tidyr)
 ```
 
     Warning: package 'tidyr' was built under R version 4.6.1
+
+Code
 
 ``` r
 
@@ -210,6 +240,8 @@ permis
     10 Alabama  2023     1
     # ℹ 419 more rows
 
+Code
+
 ``` r
 
 restri <- nd |> filter(Effect=="Restrictive", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(State, Effective.Date.Year) |> complete(State, Effective.Date.Year = 2014:2024, fill = list(n = 0)) |> rename(Year = Effective.Date.Year)
@@ -231,6 +263,8 @@ restri
     10 Alabama  2023     0
     # ℹ 386 more rows
 
+Code
+
 ``` r
 
 meanmort_2 <- cdcmort |> group_by(YEAR, Location) |> filter(YEAR!=2005) |> summarise(mean.rate=mean(Death.Rate)) |> rename(State = Location) |> rename(Year = YEAR)
@@ -242,6 +276,8 @@ meanmort_2 <- cdcmort |> group_by(YEAR, Location) |> filter(YEAR!=2005) |> summa
     ℹ Use `summarise(.groups = "drop_last")` to silence this message.
     ℹ Use `summarise(.by = c(YEAR, Location))` for per-operation grouping
       (`?dplyr::dplyr_by`) instead.
+
+Code
 
 ``` r
 
@@ -264,6 +300,8 @@ meanmort_2
     10  2014 Florida                   11.5
     # ℹ 551 more rows
 
+Code
+
 ``` r
 
 handgun <- nd |> rename(HL = Handguns.or.Long.Guns) |> filter(HL =="handgun", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(State, Effective.Date.Year) |> complete(State, Effective.Date.Year = 2014:2024, fill = list(n = 0)) |> rename(Year = Effective.Date.Year)
@@ -285,6 +323,8 @@ handgun
     10 Alabama  2023     1
     # ℹ 474 more rows
 
+Code
+
 ``` r
 
 pp <- nd |> rename(LC = Law.Class) |> filter(LC =="prohibited possessor", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(State, Effective.Date.Year) |> complete(State, Effective.Date.Year = 2014:2024, fill = list(n = 0)) |> rename(Year = Effective.Date.Year)
@@ -305,6 +345,8 @@ pp
      9 Alabama  2022     0
     10 Alabama  2023     0
     # ℹ 331 more rows
+
+Code
 
 ``` r
 
@@ -332,6 +374,8 @@ df
 
 ### Inference
 
+Code
+
 ``` r
 
 lm1 <- lm(mean.mort.rate ~ permissive, data=df)
@@ -356,6 +400,8 @@ summary(lm1)
     Multiple R-squared:  0.004142,  Adjusted R-squared:  0.002361
     F-statistic: 2.325 on 1 and 559 DF,  p-value: 0.1279
 
+Code
+
 ``` r
 
 plot(lm1)
@@ -368,6 +414,8 @@ plot(lm1)
 ![](firearm_legis_files/figure-html/unnamed-chunk-17-3.png)
 
 ![](firearm_legis_files/figure-html/unnamed-chunk-17-4.png)
+
+Code
 
 ``` r
 
@@ -393,6 +441,8 @@ summary(lm2)
     Multiple R-squared:  0.02763,   Adjusted R-squared:  0.02589
     F-statistic: 15.89 on 1 and 559 DF,  p-value: 7.621e-05
 
+Code
+
 ``` r
 
 plot(lm2)
@@ -405,6 +455,8 @@ plot(lm2)
 ![](firearm_legis_files/figure-html/unnamed-chunk-19-3.png)
 
 ![](firearm_legis_files/figure-html/unnamed-chunk-19-4.png)
+
+Code
 
 ``` r
 
@@ -431,6 +483,8 @@ summary(lm3)
     Multiple R-squared:  0.03248,   Adjusted R-squared:  0.02902
     F-statistic: 9.368 on 2 and 558 DF,  p-value: 9.966e-05
 
+Code
+
 ``` r
 
 lm4 <- lm(mean.mort.rate ~ restrictive * permissive, data=df)
@@ -456,6 +510,8 @@ summary(lm4)
     Residual standard error: 5.689 on 557 degrees of freedom
     Multiple R-squared:  0.0326,    Adjusted R-squared:  0.02739
     F-statistic: 6.257 on 3 and 557 DF,  p-value: 0.0003506
+
+Code
 
 ``` r
 
@@ -485,6 +541,8 @@ summary(lm5)
     Multiple R-squared:  0.03299,   Adjusted R-squared:  0.02603
     F-statistic: 4.742 on 4 and 556 DF,  p-value: 0.0009067
 
+Code
+
 ``` r
 
 # install.packages("fixest")
@@ -492,6 +550,8 @@ library(fixest)
 ```
 
     Warning: package 'fixest' was built under R version 4.6.2
+
+Code
 
 ``` r
 
@@ -515,10 +575,14 @@ summary(lm6)
     RMSE: 1.36532     Adj. R2: 0.936884
                     Within R2: 5.734e-4
 
+Code
+
 ``` r
 
 # accounts for state features that remain the same over time and changes across time in all states.  
 ```
+
+Code
 
 ``` r
 
@@ -535,6 +599,8 @@ cor.test(df$mean.mort.rate, df$permissive,
            rho
     0.07583194 
 
+Code
+
 ``` r
 
 cor.test(df$mean.mort.rate, df$restrictive,
@@ -550,6 +616,8 @@ cor.test(df$mean.mort.rate, df$restrictive,
            rho
     -0.2182824 
 
+Code
+
 ``` r
 
 library(nlme)
@@ -560,6 +628,8 @@ library(nlme)
     The following object is masked from 'package:dplyr':
 
         collapse
+
+Code
 
 ``` r
 
@@ -631,6 +701,8 @@ summary(lme1)
 
 ### Prediction - cite TabICL, lab work
 
+Code
+
 ``` r
 
 # install.packages("reticulate")
@@ -639,6 +711,8 @@ library(reticulate)
 
     Warning: package 'reticulate' was built under R version 4.6.2
 
+Code
+
 ``` r
 
 py_require(c("tabicl", "pandas"))
@@ -646,6 +720,8 @@ pd <- import("pandas")
 np <- import("numpy")
 tabicl <- import("tabicl")
 ```
+
+Code
 
 ``` r
 
@@ -667,6 +743,8 @@ X_test_py  <- pd$DataFrame(X_test)
 y_test <- test$mean.mort.rate
 ```
 
+Code
+
 ``` r
 
 tabicl_model <- tabicl$TabICLRegressor()
@@ -674,6 +752,8 @@ tabicl_model$fit(X_train_py, y_train_py)
 ```
 
     TabICLRegressor()
+
+Code
 
 ``` r
 
@@ -686,12 +766,16 @@ MAE
 
     [1] 1.393789
 
+Code
+
 ``` r
 
 RMSE
 ```
 
     [1] 2.005934
+
+Code
 
 ``` r
 
@@ -700,6 +784,8 @@ abline(a=0, b=1)
 ```
 
 ![](firearm_legis_files/figure-html/unnamed-chunk-30-1.png)
+
+Code
 
 ``` r
 

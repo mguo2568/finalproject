@@ -58,6 +58,8 @@ Sandbox. Prompts: “is there any way to indicate who this is addressed to
 in the YAML header in a qmd file” (learned that I can add a recipient in
 the YAML header)
 
+Code
+
 ``` r
 
 rbibutils::bibConvert(
@@ -65,6 +67,8 @@ rbibutils::bibConvert(
   informat = "nbib", outformat = "bibtex"
 )
 ```
+
+Code
 
 ``` r
 

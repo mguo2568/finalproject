@@ -6,12 +6,16 @@
 
 ### CDC Homicide Mortality
 
+Code
+
 ``` r
 
 library(dslabs)
 ```
 
     Warning: package 'dslabs' was built under R version 4.6.1
+
+Code
 
 ``` r
 
@@ -25,6 +29,8 @@ str(murders)
      $ region    : Factor w/ 4 levels "Northeast","South",..: 2 4 4 2 4 4 1 2 2 2 ...
      $ population: num  4779736 710231 6392017 2915918 37253956 ...
      $ total     : num  135 19 232 93 1257 ...
+
+Code
 
 ``` r
 
@@ -40,6 +46,8 @@ library(dplyr)
     The following objects are masked from 'package:base':
 
         intersect, setdiff, setequal, union
+
+Code
 
 ``` r
 
@@ -63,12 +71,16 @@ cbind(murders[[2]][1:10], top_murd)
      [9,] "GA" "3.79032258064516"
     [10,] "AZ" "3.62952726815339"
 
+Code
+
 ``` r
 
 barplot(top_murd, names.arg=top_state, xlab="State", ylab="Murder Rate", ylim=c(0,20))
 ```
 
 ![](homi_files/figure-html/unnamed-chunk-3-1.png)
+
+Code
 
 ``` r
 
@@ -93,12 +105,16 @@ cbind(murders_pop[[2]][1:10], top_pop)
      [9,] "MI" "0.031896679599944"
     [10,] "NC" "0.0307731004044778"
 
+Code
+
 ``` r
 
 barplot(top_pop, names.arg=top_pop_state, xlab="State", ylab="Population Proportion", ylim=c(0,0.2))
 ```
 
 ![](homi_files/figure-html/unnamed-chunk-5-1.png)
+
+Code
 
 ``` r
 
@@ -118,6 +134,8 @@ these two regions. Northeastern states include New York, Pennsylvania,
 Massachusetts, Connecticut, and New Jersey. Midwestern states include
 Illinois, Indiana, Ohio, Michigan, and Wisconsin.
 
+Code
+
 ``` r
 
 northeast <- murders |> filter(abb=="CT"|abb=="NY"|abb=="PA"|abb=="MA"|abb=="NJ")
@@ -126,6 +144,8 @@ northeast_mr
 ```
 
     [1] 2.814051
+
+Code
 
 ``` r
 
@@ -136,6 +156,8 @@ midwestern_mr
 ```
 
     [1] 2.856431
+
+Code
 
 ``` r
 
@@ -155,6 +177,8 @@ NEMW_2
     8           Ohio  OH North Central   11536504   310    2.687123 midwestern
     9        Indiana  IN North Central    6483802   142    2.190073 midwestern
     10     Wisconsin  WI North Central    5686986    97    1.705649 midwestern
+
+Code
 
 ``` r
 
@@ -182,6 +206,8 @@ summary(lm_pois)
 
     Number of Fisher Scoring iterations: 4
 
+Code
+
 ``` r
 
 exp(confint(lm_pois))
@@ -196,6 +222,8 @@ exp(confint(lm_pois))
 ------------------------------------------------------------------------
 
 ### Inference with Linear Model
+
+Code
 
 ``` r
 
@@ -214,10 +242,14 @@ library(lubridate)
 
         date, intersect, setdiff, union
 
+Code
+
 ``` r
 
 nd = nd |> mutate(effdate=ymd(paste(Effective.Date.Year, Effective.Date.Month, Effective.Date.Day, sep="-")))
 ```
+
+Code
 
 ``` r
 
@@ -232,6 +264,8 @@ library(ggplot2)
 
     Warning: package 'ggplot2' was built under R version 4.6.2
 
+Code
+
 ``` r
 
 library(dplyr)
@@ -241,10 +275,14 @@ library(tidyr)
 
     Warning: package 'tidyr' was built under R version 4.6.1
 
+Code
+
 ``` r
 
 meanmort <- cdcmort |> group_by(YEAR) |> summarise(mean(Death.Rate))
 ```
+
+Code
 
 ``` r
 
@@ -259,6 +297,8 @@ meanmort_3 <- cdcmort_murders |> group_by(YEAR, region) |> filter(YEAR!=2005) |>
     ℹ Use `summarise(.groups = "drop_last")` to silence this message.
     ℹ Use `summarise(.by = c(YEAR, region))` for per-operation grouping
       (`?dplyr::dplyr_by`) instead.
+
+Code
 
 ``` r
 
@@ -280,6 +320,8 @@ meanmort_3
      9  2016 Northeast          6.97
     10  2016 South             16.0
     # ℹ 34 more rows
+
+Code
 
 ``` r
 
@@ -304,6 +346,8 @@ permis_murd
     10 Northeast  2023               0
     # ℹ 34 more rows
 
+Code
+
 ``` r
 
 restri_murd <- nd_murders |> filter(Effect=="Restrictive", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(region, Effective.Date.Year, name="restrictive_murd") |> complete(region, Effective.Date.Year = 2014:2024, fill = list(restrictive_murd = 0)) |> rename(Year = Effective.Date.Year)
@@ -324,6 +368,8 @@ restri_murd
      9 Northeast  2022                9
     10 Northeast  2023                6
     # ℹ 34 more rows
+
+Code
 
 ``` r
 
@@ -346,6 +392,8 @@ handgun_murd
     10 Northeast  2023            1
     # ℹ 34 more rows
 
+Code
+
 ``` r
 
 pp_murd <- nd_murders |> rename(LC = Law.Class) |> filter(LC =="prohibited possessor", effdate >= ymd("2014-01-01"), effdate < ymd("2025-01-01")) |> count(region, Effective.Date.Year, name="pp_murd") |> complete(region, Effective.Date.Year = 2014:2024, fill = list(pp_murd = 0)) |> rename(Year = Effective.Date.Year)
@@ -366,6 +414,8 @@ pp_murd
      9 Northeast  2022       3
     10 Northeast  2023       3
     # ℹ 34 more rows
+
+Code
 
 ``` r
 
@@ -389,12 +439,16 @@ df_murd
     10  2016 South       16.0                 5               3            4       1
     # ℹ 34 more rows
 
+Code
+
 ``` r
 
 murders_region <- murders |> group_by(region) |> summarise( homicide_rate_2010 = sum(total) / sum(population) * 100000, .groups = "drop")
 
 df_murd <- df_murd |> left_join(murders_region, by = "region")
 ```
+
+Code
 
 ``` r
 
@@ -425,6 +479,8 @@ summary(lm_murd)
     Multiple R-squared:  0.4535,    Adjusted R-squared:  0.3816
     F-statistic: 6.307 on 5 and 38 DF,  p-value: 0.0002364
 
+Code
+
 ``` r
 
 lm_murd_2 <- lm(mean.rate ~ restrictive_murd + permissive_murd, data=df_murd)
@@ -451,6 +507,8 @@ summary(lm_murd_2)
     Multiple R-squared:  0.2185,    Adjusted R-squared:  0.1804
     F-statistic: 5.732 on 2 and 41 DF,  p-value: 0.006381
 
+Code
+
 ``` r
 
 # install.packages("fixest")
@@ -458,6 +516,8 @@ library(fixest)
 ```
 
     Warning: package 'fixest' was built under R version 4.6.2
+
+Code
 
 ``` r
 
@@ -481,10 +541,14 @@ summary(fix_murd)
     RMSE: 0.601125     Adj. R2: 0.965281
                      Within R2: 0.010235
 
+Code
+
 ``` r
 
 # accounts for state features that remain the same over time and changes across time in all states.  
 ```
+
+Code
 
 ``` r
 
@@ -496,6 +560,8 @@ library(nlme)
     The following object is masked from 'package:dplyr':
 
         collapse
+
+Code
 
 ``` r
 
@@ -573,6 +639,8 @@ to predict firearm mortality based on region-year data with a sample
 size of about 44, with homicide mortality in 2010 provided by the
 murders dataset as an additional predictor.
 
+Code
+
 ``` r
 
 # install.packages("reticulate")
@@ -581,6 +649,8 @@ library(reticulate)
 
     Warning: package 'reticulate' was built under R version 4.6.2
 
+Code
+
 ``` r
 
 py_require(c("tabicl", "pandas"))
@@ -588,6 +658,8 @@ pd <- import("pandas")
 np <- import("numpy")
 tabicl <- import("tabicl")
 ```
+
+Code
 
 ``` r
 
@@ -607,6 +679,8 @@ X_test_py  <- pd$DataFrame(X_test)
 y_test <- test$mean.rate
 ```
 
+Code
+
 ``` r
 
 tabicl_model <- tabicl$TabICLRegressor()
@@ -614,6 +688,8 @@ tabicl_model$fit(X_train_py, y_train_py)
 ```
 
     TabICLRegressor()
+
+Code
 
 ``` r
 
@@ -626,12 +702,16 @@ MAE
 
     [1] 2.177435
 
+Code
+
 ``` r
 
 RMSE
 ```
 
-    [1] 2.848423
+    [1] 2.848422
+
+Code
 
 ``` r
 
@@ -641,6 +721,8 @@ abline(a=0, b=1)
 
 ![](homi_files/figure-html/unnamed-chunk-27-1.png)
 
+Code
+
 ``` r
 
 r2_test <- 1 - sum((y_test - tabicl_pred)^2) /
@@ -649,6 +731,8 @@ r2_test
 ```
 
     [1] 0.5654408
+
+Code
 
 ``` r
 
@@ -668,6 +752,8 @@ X_test_py  <- pd$DataFrame(X_test)
 y_test <- test$mean.rate
 ```
 
+Code
+
 ``` r
 
 tabicl_model <- tabicl$TabICLRegressor()
@@ -675,6 +761,8 @@ tabicl_model$fit(X_train_py, y_train_py)
 ```
 
     TabICLRegressor()
+
+Code
 
 ``` r
 
@@ -685,14 +773,18 @@ RMSE <- sqrt(mean((y_test - tabicl_pred)^2))
 MAE
 ```
 
-    [1] 1.210563
+    [1] 1.210562
+
+Code
 
 ``` r
 
 RMSE
 ```
 
-    [1] 1.759037
+    [1] 1.759036
+
+Code
 
 ``` r
 
@@ -701,6 +793,8 @@ abline(a=0, b=1)
 ```
 
 ![](homi_files/figure-html/unnamed-chunk-31-1.png)
+
+Code
 
 ``` r
 

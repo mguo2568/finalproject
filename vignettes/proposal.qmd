@@ -6,6 +6,9 @@ recipient: "BST260 Teaching Team, Fall 2026"
 bibliography:
   - ref1.bib
   - ref2.bib
+format:
+  html:
+    code-fold: true
 ---
 
 ### Scientific Questions
