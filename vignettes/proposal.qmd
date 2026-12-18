@@ -3,6 +3,9 @@ title: "BST260 Final Project Proposal"
 author: "Annie Guo"
 date: 2026-11-18
 recipient: "BST260 Teaching Team, Fall 2026"
+bibliography:
+  - ref1.bib
+  - ref2.bib
 ---
 
 ### Scientific Questions
@@ -16,6 +19,22 @@ The continuous, numeric outcome variable is the average firearm mortality rate i
 Based on the murders dataset, Michigan and Georgia are in the top 10 lists for both murder rate (murder counts per 100,000 population) and state population as a proportion of the total U.S. population. Therefore, the two states can have a large impact on the overall murder rate of the U.S. Given that many murders are committed using firearms, the project plans to take a closer look at the potential association between the number of permissive and restrictive legislative changes, firearm mortality rates, and murder rates in these two states. For comparison purpose, the murder rate is also a continuous, floating point variable. States are coded as factors for graphing in R.\
 Potential confounders that may associate with both firearm (murder) mortality rate and the number of gun legislative changes include firearm ownership, economic condition, demographic characteristics (for example, proportions of biological sex at birth), and political climate.
 
+The two motivating articles for this proposal are cited as [@Brima2026] and [@Ilic2022]. 
+
 ------------------------------------------------------------------------
 
 AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts: “is there any way to indicate who this is addressed to in the YAML header in a qmd file” (learned that I can add a recipient in the YAML header)
+
+```{r, eval=FALSE}
+rbibutils::bibConvert(
+  "35613099.nbib", "ref1.bib",
+  informat = "nbib", outformat = "bibtex"
+)
+```
+
+```{r, eval=FALSE}
+rbibutils::bibConvert(
+  "13254394.nbib", "ref2.bib",
+  informat = "nbib", outformat = "bibtex"
+)
+```

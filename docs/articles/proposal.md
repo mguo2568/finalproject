@@ -48,9 +48,38 @@ mortality rate and the number of gun legislative changes include firearm
 ownership, economic condition, demographic characteristics (for example,
 proportions of biological sex at birth), and political climate.
 
+The two motivating articles for this proposal are cited as ([Brima and
+Atemkeng 2026](#ref-Brima2026)) and ([Ilic et al. 2022](#ref-Ilic2022)).
+
 ------------------------------------------------------------------------
 
 AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard
 Sandbox. Prompts: “is there any way to indicate who this is addressed to
 in the YAML header in a qmd file” (learned that I can add a recipient in
 the YAML header)
+
+``` r
+
+rbibutils::bibConvert(
+  "35613099.nbib", "ref1.bib",
+  informat = "nbib", outformat = "bibtex"
+)
+```
+
+``` r
+
+rbibutils::bibConvert(
+  "13254394.nbib", "ref2.bib",
+  informat = "nbib", outformat = "bibtex"
+)
+```
+
+Brima, Yusuf, and Marcellin Atemkeng. 2026. “An Empirical Study of
+Machine Learning Robustness and Scalability for Imbalanced Tabular
+Clinical Data in Emergency and Critical Care.” *Scientific Reports*
+(England) 16 (1). <https://doi.org/10.1038/s41598-026-56413-9>.
+
+Ilic, Irena, Ivana Zivanovic Macuzic, Sanja Kocic, and Milena Ilic.
+2022. “Worldwide Suicide Mortality Trends by Firearm (1990-2019): A
+Joinpoint Regression Analysis.” *PloS One* (United States) 17 (5):
+e0267817. <https://doi.org/10.1371/journal.pone.0267817>.

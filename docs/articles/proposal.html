@@ -78,8 +78,31 @@
 The continuous, numeric outcome variable is the average firearm mortality rate in the United States each year. Given that the rates were adjusted for population size of each state, it makes sense to calculate the overall rate in the U.S. for each year by averaging the state rates. We can also first solve for population size of each state by dividing the number of deaths by the death rate. Then, we can use the total number of deaths in a given year divided by the total population size that year to obtain the overall death date. Since there is missing data before 2014, and considering the timeliness of the data, the analysis is restricted to 2014 to 2022. The years are unique, integer values.<br>
 Based on the murders dataset, Michigan and Georgia are in the top 10 lists for both murder rate (murder counts per 100,000 population) and state population as a proportion of the total U.S. population. Therefore, the two states can have a large impact on the overall murder rate of the U.S. Given that many murders are committed using firearms, the project plans to take a closer look at the potential association between the number of permissive and restrictive legislative changes, firearm mortality rates, and murder rates in these two states. For comparison purpose, the murder rate is also a continuous, floating point variable. States are coded as factors for graphing in R.<br>
 Potential confounders that may associate with both firearm (murder) mortality rate and the number of gun legislative changes include firearm ownership, economic condition, demographic characteristics (for example, proportions of biological sex at birth), and political climate.</p>
+<p>The two motivating articles for this proposal are cited as <span class="citation" data-cites="Brima2026">(<a href="#ref-Brima2026" role="doc-biblioref">Brima and Atemkeng 2026</a>)</span> and <span class="citation" data-cites="Ilic2022">(<a href="#ref-Ilic2022" role="doc-biblioref">Ilic et al. 2022</a>)</span>.</p>
 <hr>
 <p>AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts: “is there any way to indicate who this is addressed to in the YAML header in a qmd file” (learned that I can add a recipient in the YAML header)</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">rbibutils</span><span class="fu">::</span><span class="fu"><a href="https://geobosh.github.io/rbibutils/reference/bibConvert.html" class="external-link">bibConvert</a></span><span class="op">(</span></span>
+<span>  <span class="st">"35613099.nbib"</span>, <span class="st">"ref1.bib"</span>,</span>
+<span>  informat <span class="op">=</span> <span class="st">"nbib"</span>, outformat <span class="op">=</span> <span class="st">"bibtex"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">rbibutils</span><span class="fu">::</span><span class="fu"><a href="https://geobosh.github.io/rbibutils/reference/bibConvert.html" class="external-link">bibConvert</a></span><span class="op">(</span></span>
+<span>  <span class="st">"13254394.nbib"</span>, <span class="st">"ref2.bib"</span>,</span>
+<span>  informat <span class="op">=</span> <span class="st">"nbib"</span>, outformat <span class="op">=</span> <span class="st">"bibtex"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Brima2026" class="csl-entry" role="listitem">
+Brima, Yusuf, and Marcellin Atemkeng. 2026. <span>“An Empirical Study of Machine Learning Robustness and Scalability for Imbalanced Tabular Clinical Data in Emergency and Critical Care.”</span> <em>Scientific Reports</em> (England) 16 (1). <a href="https://doi.org/10.1038/s41598-026-56413-9" class="external-link">https://doi.org/10.1038/s41598-026-56413-9</a>.
+</div>
+<div id="ref-Ilic2022" class="csl-entry" role="listitem">
+Ilic, Irena, Ivana Zivanovic Macuzic, Sanja Kocic, and Milena Ilic. 2022. <span>“Worldwide Suicide Mortality Trends by Firearm (1990-2019): A Joinpoint Regression Analysis.”</span> <em>PloS One</em> (United States) 17 (5): e0267817. <a href="https://doi.org/10.1371/journal.pone.0267817" class="external-link">https://doi.org/10.1371/journal.pone.0267817</a>.
+</div>
+</div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
