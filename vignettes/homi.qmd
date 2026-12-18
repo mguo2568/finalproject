@@ -128,7 +128,7 @@ pp_murd
 ```
 
 ```{r}
-df_murd <- meanmort_3 |> left_join(restri_murd, by = c("region", "Year")) |> left_join(permis_murd, by = c("region", "Year")) |> left_join(handgun_murd, by = c("region", "Year")) |> left_join(pp_murd, by = c("region", "Year")) |>  mutate(permissive_murd = replace_na(permissive_murd, 0L), restrictive_murd = replace_na(restrictive_murd, 0L), handgun_murd = replace_na(handgun_murd, 0L), pp_murd = replace_na(pp_murd, 0L))
+df_murd <- meanmort_3 |> left_join(restri_murd, by = c("region", "Year")) |> left_join(permis_murd, by = c("region", "Year")) |> left_join(handgun_murd, by = c("region", "Year")) |> left_join(pp_murd, by = c("region", "Year")) |>  mutate(restrictive_murd = replace_na(restrictive_murd, 0L), permissive_murd = replace_na(permissive_murd, 0L), handgun_murd = replace_na(handgun_murd, 0L), pp_murd = replace_na(pp_murd, 0L))
 df_murd
 ```
 ```{r}
@@ -146,12 +146,31 @@ summary(lm_murd)
 lm_murd_2 <- lm(mean.rate ~ restrictive_murd + permissive_murd, data=df_murd)
 summary(lm_murd_2)
 ```
+```{r}
+# install.packages("fixest")
+library(fixest)
+
+fix_murd <- feols(
+  mean.rate ~ permissive_murd + restrictive_murd | region + Year,
+  data = df_murd,
+  vcov = ~region
+)
+summary(fix_murd)
+
+# accounts for state features that remain the same over time and changes across time in all states.  
+```
+
+```{r}
+library(nlme)
+lme1 = lme(mean.rate ~ permissive_murd + restrictive_murd + factor(Year), random=~1|region, data=df_murd)
+summary(lme1)
+```
 
 ------------------------------------------------------------------------
 
 ## TabICL prediction
 
-Previously predictions were made for firearm mortality based on site-year data, which had a sample size of 561. Here, an attempt is made to predict firearm mortality based on region-year data, with homicide mortality in 2010 provided by the murders dataset as an additional predictor.
+Previously predictions were made for firearm mortality based on site-year data, which had a sample size of 561. Here, an attempt is made to predict firearm mortality based on region-year data with a sample size of about 44, with homicide mortality in 2010 provided by the murders dataset as an additional predictor.
 
 ```{r}
 # install.packages("reticulate")
@@ -160,6 +179,46 @@ py_require(c("tabicl", "pandas"))
 pd <- import("pandas")
 np <- import("numpy")
 tabicl <- import("tabicl")
+```
+
+```{r}
+pd <- reticulate::import("pandas")
+np <- reticulate::import("numpy")
+
+train <- df_murd |> filter(Year <= 2020)
+test  <- df_murd |> filter(Year >= 2021)
+
+X_train <- train |> select(region, Year, permissive_murd, restrictive_murd, handgun_murd, pp_murd)
+X_train_py <- pd$DataFrame(X_train)
+y_train <- train$mean.rate
+y_train_py <- np$array(as.numeric(y_train), dtype = "float64")
+
+X_test <- test |> select(region, Year, permissive_murd, restrictive_murd, handgun_murd, pp_murd)
+X_test_py  <- pd$DataFrame(X_test)
+y_test <- test$mean.rate
+```
+
+```{r}
+tabicl_model <- tabicl$TabICLRegressor()
+tabicl_model$fit(X_train_py, y_train_py)
+
+tabicl_pred <- as.numeric(tabicl_model$predict(X_test_py))
+
+MAE  <- mean(abs(y_test - tabicl_pred))
+RMSE <- sqrt(mean((y_test - tabicl_pred)^2))
+MAE
+RMSE
+```
+
+```{r}
+plot(tabicl_pred, y_test)
+abline(a=0, b=1)
+```
+
+```{r}
+r2_test <- 1 - sum((y_test - tabicl_pred)^2) /
+  sum((y_test - mean(y_test))^2)
+r2_test
 ```
 
 ```{r}
@@ -201,7 +260,6 @@ r2_test <- 1 - sum((y_test - tabicl_pred)^2) /
   sum((y_test - mean(y_test))^2)
 r2_test
 ```
-
 
 ------------------------------------------------------------------------
 

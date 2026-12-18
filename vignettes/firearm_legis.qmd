@@ -167,6 +167,12 @@ cor.test(df$mean.mort.rate, df$restrictive,
          method = "spearman", exact = FALSE)
 ```
 
+```{r}
+library(nlme)
+lme1 = lme(mean.mort.rate ~ permissive + restrictive + factor(Year), random=~1|State, data=df)
+summary(lme1)
+```
+
 ------------------------------------------------------------------------
 
 ## Prediction - cite TabICL, lab work
