@@ -1,5 +1,5 @@
 ---
-title: "BST260 Final Project Proposal"
+title: "Homicide Mortality, Firearm Mortality, and Gun Legislation"
 author: "Annie Guo"
 date: 2026-11-18
 recipient: "BST260 Teaching Team, Fall 2026"
