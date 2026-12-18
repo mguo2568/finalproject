@@ -25,6 +25,10 @@ str(cdcmort)
      $ Deaths.   : int  1212 182 1331 638 2853 961 224 123 148 3191 ...
      $ URL       : chr  "/nchs/state-stats/states/al.html" "/nchs/state-stats/states/ak.html" "/nchs/state-stats/states/az.html" "/nchs/state-stats/states/ar.html" ...
 
+Since the source suggests that the death rates have been adjusted by
+population size and age, average death rate of each year is calculated
+as the mean of the states’ death rates in a given year.
+
 Code
 
 ``` r
@@ -74,6 +78,10 @@ meanmort
     10  2022               15.8
     11  2023               15.5
     12  2024               14.6
+
+There is missing data between 2006 and 2013. For 2016 and beyond, there
+is an overall decreasing trend in average firearm mortality rate in the
+United States.
 
 Code
 
@@ -151,6 +159,9 @@ str(nd)
      $ Discrepancies                            : chr  "" "" "" "" ...
      $ effdate                                  : Date, format: "1978-01-01" "1994-10-01" ...
 
+No observation has missing data in the effect (permissive or
+restrictive) of the law.
+
 Code
 
 ``` r
@@ -159,6 +170,10 @@ any(is.na(nd$Effect))
 ```
 
     [1] FALSE
+
+Based on the histogram, the number of permissive legislative changes
+first decreased, then increased, and then decreased approximately during
+the period of 2014 to 2024.
 
 Code
 
@@ -193,6 +208,11 @@ g1 = ggplot(nd |> filter(Effect=="Permissive", effdate > ymd("2005-01-01")),
 ggplotly(g1)
 ```
 
+Based on visual inspection there are some fluctuations in the number of
+restrictive legislative changes during 2014 to 2024. More rigorous
+statistical analysis is required to further investigate the trends of
+legislative changes and their associations with other variables.
+
 Code
 
 ``` r
@@ -205,6 +225,19 @@ ggplotly(g2)
 ```
 
 ## Data Preparation
+
+I initially regressed the 11 mean firearm death rates between 2014 and
+2024 on the number of permissive and restrictive legislative changes. I
+then realized that a sample size of 10 may be too small to draw any
+meaningful conclusions. Therefore, I used various dplyr functions below
+to create a dataset that contains, by state and year, number of
+permissive legislative changes, number of restrictive legislative
+changes, firearm death rate, number of laws regarding handgun, and the
+number of law classes counted as prohibited processor. According to a
+brief online research, hand guns are more closely related to firearm
+mortality compared to long guns. Meanwhile, based on a quick side
+calculation in the R Console, prohibited processor is the most common
+law class for the time period between 2014 and 2024.
 
 Code
 
@@ -374,6 +407,10 @@ df
 
 ### Inference
 
+In this section, a number of linear models are used to assess the
+association between firearm mortality and the predictor variables in the
+`df` dataset.
+
 Code
 
 ``` r
@@ -400,6 +437,10 @@ summary(lm1)
     Multiple R-squared:  0.004142,  Adjusted R-squared:  0.002361
     F-statistic: 2.325 on 1 and 559 DF,  p-value: 0.1279
 
+The association between the number of permissive legislative changes and
+firearm mortality is not statistically significant (p-value of 0.128
+greater than 0.05) when `permissive` is the only predictor in the model.
+
 Code
 
 ``` r
@@ -414,6 +455,10 @@ plot(lm1)
 ![](firearm_legis_files/figure-html/unnamed-chunk-17-3.png)
 
 ![](firearm_legis_files/figure-html/unnamed-chunk-17-4.png)
+
+The number of legislative changes here are not truly continuous. Also,
+there is some but not severe deviation from the normality assumption
+based on the QQ plot.
 
 Code
 
@@ -440,6 +485,13 @@ summary(lm2)
     Residual standard error: 5.693 on 559 degrees of freedom
     Multiple R-squared:  0.02763,   Adjusted R-squared:  0.02589
     F-statistic: 15.89 on 1 and 559 DF,  p-value: 7.621e-05
+
+The association between the number of restrictive legislative changes
+and firearm mortality is statistically significant (p-value of 0.00017
+smaller than 0.05) when `restrictive` is the only predictor in the
+model. For one increase in the number of restrictive legislative
+changes, firearm mortality is expected to decrease by about 0.8 on
+average, according to this sample data.
 
 Code
 
@@ -483,6 +535,11 @@ summary(lm3)
     Multiple R-squared:  0.03248,   Adjusted R-squared:  0.02902
     F-statistic: 9.368 on 2 and 558 DF,  p-value: 9.966e-05
 
+When we include both the numbers of restrictive and permissive
+legislative changes in the linear model, `restrictive` is still
+significant at the 0.05 level, while `permissive` is significant at the
+0.1 level.
+
 Code
 
 ``` r
@@ -510,6 +567,11 @@ summary(lm4)
     Residual standard error: 5.689 on 557 degrees of freedom
     Multiple R-squared:  0.0326,    Adjusted R-squared:  0.02739
     F-statistic: 6.257 on 3 and 557 DF,  p-value: 0.0003506
+
+There seems to be no interaction between the number of permissive
+legislative changes and the number of restrictive legislative changes,
+since the p-value for the interaction term is 0.867370, which is greater
+than the alpha significance level of 0.05.
 
 Code
 
@@ -540,6 +602,9 @@ summary(lm5)
     Residual standard error: 5.693 on 556 degrees of freedom
     Multiple R-squared:  0.03299,   Adjusted R-squared:  0.02603
     F-statistic: 4.742 on 4 and 556 DF,  p-value: 0.0009067
+
+It seems that `handgun` and `pp` are not very helpful for explaining the
+variations in firearm mortality.
 
 Code
 
@@ -582,6 +647,11 @@ Code
 # accounts for state features that remain the same over time and changes across time in all states.  
 ```
 
+lm6 is an alternative linear model suggested by AI. After adjusting for
+state features that remain the same over time and changes across time in
+all states, the numbers of permissive and restrictive legislative
+changes are not associated with firearm mortality in a significant way.
+
 Code
 
 ``` r
@@ -615,6 +685,10 @@ cor.test(df$mean.mort.rate, df$restrictive,
     sample estimates:
            rho
     -0.2182824 
+
+There is statistically significant correlation between firearm mortality
+and the number of restrictive legislative changes. This result aligns
+with the output from the linear models above.
 
 Code
 
@@ -697,9 +771,86 @@ summary(lme1)
     Number of Observations: 561
     Number of Groups: 51 
 
+Taken into account the fact that data obtained repeatedly from a state
+can be correlated, I also tried the lme function above. One can see that
+the numbers of permissive and restrictive legislative changes are not
+significantly associated with firearm mortality from the output.
+
+Code
+
+``` r
+
+library(emmeans)
+```
+
+    Warning: package 'emmeans' was built under R version 4.6.2
+
+    Welcome to emmeans.
+    Caution: You lose important information if you filter this package's results.
+    See '? untidy'
+
+Code
+
+``` r
+
+emmeans(lme1, ~permissive)
+```
+
+     permissive emmean    SE df lower.CL upper.CL
+          0.143   14.1 0.764 50     12.6     15.6
+
+    Results are averaged over the levels of: Year
+    Degrees-of-freedom method: containment
+    Confidence level used: 0.95 
+
+Code
+
+``` r
+
+emmeans(lme1, ~restrictive)
+```
+
+     restrictive emmean    SE df lower.CL upper.CL
+           0.399   14.1 0.764 50     12.6     15.6
+
+    Results are averaged over the levels of: Year
+    Degrees-of-freedom method: containment
+    Confidence level used: 0.95 
+
+Code
+
+``` r
+
+emmeans(lme1, ~Year)
+```
+
+     Year emmean    SE df lower.CL upper.CL
+     2014   11.4 0.788 50     9.86     13.0
+     2015   12.5 0.788 50    10.88     14.0
+     2016   13.1 0.788 50    11.48     14.7
+     2017   13.6 0.789 50    11.97     15.1
+     2018   13.4 0.789 50    11.87     15.0
+     2019   13.5 0.788 50    11.93     15.1
+     2020   15.3 0.788 50    13.67     16.8
+     2021   16.5 0.788 50    14.94     18.1
+     2022   15.8 0.788 50    14.20     17.4
+     2023   15.5 0.788 50    13.93     17.1
+     2024   14.6 0.788 50    13.03     16.2
+
+    Degrees-of-freedom method: containment
+    Confidence level used: 0.95 
+
 ------------------------------------------------------------------------
 
-### Prediction - cite TabICL, lab work
+### Prediction
+
+My research projects with Dr. Duan and Dr. Hejazi at Harvard Chan this
+semester both involved using tabular foundation models in Python for
+prediction tasks. After creating the dataset above, I was inspired to
+implement a tabular foundation model to predict firearm mortality, since
+the data is also in tabular format. I discovered that there are some
+frictions with implementing a TabICL model in R, as subsets of the
+dataset had to be changed into a python-like format below.
 
 Code
 
@@ -720,6 +871,12 @@ pd <- import("pandas")
 np <- import("numpy")
 tabicl <- import("tabicl")
 ```
+
+Data from 2014 to 2020 is used for training, while data from 2021 to
+2024 is used for testing. Predictors include state, year, number of
+permissive legal changes, number of restrictive legal changes, number of
+laws regarding handguns, and the number of law classes counted as
+prohibited processor.
 
 Code
 
@@ -742,6 +899,11 @@ X_test <- test |> select(State, Year, permissive, restrictive, handgun, pp)
 X_test_py  <- pd$DataFrame(X_test)
 y_test <- test$mean.mort.rate
 ```
+
+A pretrained TabICL regressor is used as a basis for fine-tuning the
+model. The trained model is used to predict firearm mortality from
+predictors in the test set. Model evaluation metrics include MAE and
+RMSE. The output shows an MAE of 1.402164 and an RMSE of 2.015408.
 
 Code
 
@@ -783,7 +945,7 @@ plot(tabicl_pred, y_test)
 abline(a=0, b=1)
 ```
 
-![](firearm_legis_files/figure-html/unnamed-chunk-30-1.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-31-1.png)
 
 Code
 
@@ -795,6 +957,13 @@ r2_test
 ```
 
     [1] 0.8999787
+
+The adjusted R squared between true and predicted firearm mortality
+rates is about 0.899. This illustrates that the model is effective at
+predicting firearm mortality, though more model evaluations on a variety
+of datasets should be conducted.
+
+Limitations:
 
 ------------------------------------------------------------------------
 
