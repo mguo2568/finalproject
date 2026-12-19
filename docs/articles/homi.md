@@ -253,7 +253,14 @@ exp(confint(lm_pois))
     NEMWRegionmidwestern 2.705430 3.012944
     NEMWRegionnortheast  2.670952 2.962168
 
-### Taking exp() of the coefficients in the Poisson model output results in the same murder rates as calculated from the tables above. The 95% confidence intervals for the two regions overlap, which further illustrates that there is no significant difference between the murder rates of these two regions. This pleasantly aligns with my living experiences in the two regions.
+Taking exp() of the coefficients in the Poisson model output results in
+the same murder rates as calculated from the tables above. The 95%
+confidence intervals for the two regions overlap, which further
+illustrates that there is no significant difference between the murder
+rates of these two regions. This pleasantly aligns with my living
+experiences in the two regions. 
+
+------------------------------------------------------------------------
 
 ### Inference with Linear Model
 
@@ -325,6 +332,68 @@ Code
 
 meanmort <- cdcmort |> group_by(YEAR) |> summarise(mean(Death.Rate))
 ```
+
+Below are two plots including some states in the Northeast and South
+regions respectively.
+
+Code
+
+``` r
+
+library("ggplot2")
+library("ggbeeswarm")
+```
+
+    Warning: package 'ggbeeswarm' was built under R version 4.6.1
+
+Code
+
+``` r
+
+library("plotly")
+```
+
+    Warning: package 'plotly' was built under R version 4.6.1
+
+    Attaching package: 'plotly'
+
+    The following object is masked from 'package:ggplot2':
+
+        last_plot
+
+    The following object is masked from 'package:stats':
+
+        filter
+
+    The following object is masked from 'package:graphics':
+
+        layout
+
+Code
+
+``` r
+
+scat_plotter <- function(s){ # s is a character vector for states
+  cdcmort |> filter(Location %in% s) |> 
+   ggplot(aes(x=YEAR, y=Death.Rate, colour=Location)) + geom_point() 
+}
+
+scat_plotter(c("Connecticut", "New York", "Pennsylvania", "Massachusetts", "New Jersey", "New Hampshire"))
+```
+
+![](homi_files/figure-html/unnamed-chunk-13-1.png)
+
+Code
+
+``` r
+
+library("ggplot2")
+library("ggbeeswarm")
+library("plotly")
+scat_plotter(c("Alabama", "Arkansas", "Delaware", "Florida", "Mississippi"))
+```
+
+![](homi_files/figure-html/unnamed-chunk-14-1.png)
 
 Code
 
@@ -702,7 +771,7 @@ legislative changes.
 
 ------------------------------------------------------------------------
 
-### TabICL prediction
+### TabICL Prediction
 
 During my discussions with research mentors earlier this semester, I
 learned that tabular foundation models may have an advantage over other
@@ -796,7 +865,7 @@ plot(tabicl_pred, y_test)
 abline(a=0, b=1)
 ```
 
-![](homi_files/figure-html/unnamed-chunk-27-1.png)
+![](homi_files/figure-html/unnamed-chunk-29-1.png)
 
 Code
 
@@ -873,7 +942,7 @@ plot(tabicl_pred, y_test)
 abline(a=0, b=1)
 ```
 
-![](homi_files/figure-html/unnamed-chunk-31-1.png)
+![](homi_files/figure-html/unnamed-chunk-33-1.png)
 
 Code
 

@@ -36,6 +36,35 @@ There is missing data between 2006 and 2013. For 2016 and beyond, there is an ov
 plot(unique(cdcmort$YEAR), meanmort[[2]], ylim=c(0,20), xlab="Year", ylab="Average Firearm Mortality Rate")
 ```
 
+```{r}
+library("ggplot2")
+library("ggbeeswarm")
+library("plotly")
+
+box_plotter <- function(years){ # years is a numeric vector of years
+  myp <- cdcmort |>
+  filter(YEAR %in% years) |>
+  ggplot(aes(
+    x = factor(YEAR),
+    y = Death.Rate,
+    text = paste("Location:", Location,
+                 "<br>Death rate:", round(Death.Rate, 2))
+  )) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.25, width = 0.45) +
+  geom_beeswarm(size = 1.8, alpha = 0.6)
+
+ggplotly(myp, tooltip = "text")
+}
+box_plotter(c(2014, 2015, 2016, 2017, 2018, 2019))
+```
+
+```{r}
+library("ggplot2")
+library("ggbeeswarm")
+library("plotly")
+box_plotter(c(2020, 2021, 2022, 2023, 2024))
+```
+
 ## RAND Gun Legislation
 
 ```{r}

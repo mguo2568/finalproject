@@ -103,6 +103,70 @@ plot(unique(cdcmort$YEAR), meanmort[[2]], ylim=c(0,20), xlab="Year", ylab="Avera
 
 ![](firearm_legis_files/figure-html/unnamed-chunk-3-1.png)
 
+Code
+
+``` r
+
+library("ggplot2")
+library("ggbeeswarm")
+```
+
+    Warning: package 'ggbeeswarm' was built under R version 4.6.1
+
+Code
+
+``` r
+
+library("plotly")
+```
+
+    Warning: package 'plotly' was built under R version 4.6.1
+
+    Attaching package: 'plotly'
+
+    The following object is masked from 'package:ggplot2':
+
+        last_plot
+
+    The following object is masked from 'package:stats':
+
+        filter
+
+    The following object is masked from 'package:graphics':
+
+        layout
+
+Code
+
+``` r
+
+box_plotter <- function(years){ # years is a numeric vector of years
+  myp <- cdcmort |>
+  filter(YEAR %in% years) |>
+  ggplot(aes(
+    x = factor(YEAR),
+    y = Death.Rate,
+    text = paste("Location:", Location,
+                 "<br>Death rate:", round(Death.Rate, 2))
+  )) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.25, width = 0.45) +
+  geom_beeswarm(size = 1.8, alpha = 0.6)
+
+ggplotly(myp, tooltip = "text")
+}
+box_plotter(c(2014, 2015, 2016, 2017, 2018, 2019))
+```
+
+Code
+
+``` r
+
+library("ggplot2")
+library("ggbeeswarm")
+library("plotly")
+box_plotter(c(2020, 2021, 2022, 2023, 2024))
+```
+
 ### RAND Gun Legislation
 
 Code
@@ -191,28 +255,6 @@ Code
 ``` r
 
 library(plotly)
-```
-
-    Warning: package 'plotly' was built under R version 4.6.1
-
-    Attaching package: 'plotly'
-
-    The following object is masked from 'package:ggplot2':
-
-        last_plot
-
-    The following object is masked from 'package:stats':
-
-        filter
-
-    The following object is masked from 'package:graphics':
-
-        layout
-
-Code
-
-``` r
-
 g1 = ggplot(nd |> filter(Effect=="Permissive", effdate > ymd("2005-01-01")), 
    aes(x=effdate, text=paste(State,Law.Class))) + geom_histogram(binwidth=365) +
    ggtitle("Counts of permissive legislative changes after 2005")
@@ -459,13 +501,13 @@ Code
 plot(lm1)
 ```
 
-![](firearm_legis_files/figure-html/unnamed-chunk-17-1.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-19-1.png)
 
-![](firearm_legis_files/figure-html/unnamed-chunk-17-2.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-19-2.png)
 
-![](firearm_legis_files/figure-html/unnamed-chunk-17-3.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-19-3.png)
 
-![](firearm_legis_files/figure-html/unnamed-chunk-17-4.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-19-4.png)
 
 The number of legislative changes here are not truly continuous. Also,
 there is some but not severe deviation from the normality assumption
@@ -511,13 +553,13 @@ Code
 plot(lm2)
 ```
 
-![](firearm_legis_files/figure-html/unnamed-chunk-19-1.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-21-1.png)
 
-![](firearm_legis_files/figure-html/unnamed-chunk-19-2.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-21-2.png)
 
-![](firearm_legis_files/figure-html/unnamed-chunk-19-3.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-21-3.png)
 
-![](firearm_legis_files/figure-html/unnamed-chunk-19-4.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-21-4.png)
 
 Code
 
@@ -956,7 +998,7 @@ plot(tabicl_pred, y_test)
 abline(a=0, b=1)
 ```
 
-![](firearm_legis_files/figure-html/unnamed-chunk-31-1.png)
+![](firearm_legis_files/figure-html/unnamed-chunk-33-1.png)
 
 Code
 
