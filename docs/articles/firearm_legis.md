@@ -986,71 +986,54 @@ can be implemented to compare and improve the prediction results.
 ------------------------------------------------------------------------
 
 AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard
-Sandbox. Prompts:
-
-“how to fix the following code:” (need to add “wb” to indicate binary
-mode for Windows computer)
-
-r data acquisition if (!requireNamespace(“readxl”))
-install.packages(“readxl”) library(readxl) if (!exists(“lawdat”)) {
-download.file(“https://tinyurl.com/randgunlaw”, (tf \<- tempfile()))
-lawdat = read_xlsx(tf, 2) } “I got this error:”
-
-text Error in utils::unzip(zip_path, list = TRUE) : error -103 with
-zipfile in unzGetCurrentFileInfo “can you help debug this: Warning:
-package ‘readxl’ is in use and will not be installed”
-
-“why does this path not exist: cdcmort \<-
+Sandbox. Prompts: how to fix the following code (needed to add “wb” to
+indicate binary mode for Windows computer). I got this error: text Error
+in utils::unzip(zip_path, list = TRUE) : error -103 with zipfile in
+unzGetCurrentFileInfo “can you help debug this: Warning: package
+‘readxl’ is in use and will not be installed” “why does this path not
+exist: cdcmort \<-
 readxl::read_xlsx(“D:/finalproject/vignettes/firearm_mortality_by_state”)”
-(this is a CSV, not xslx, and should not read data like this anyway)
-
-“if I have a vector that is the weight of each state, and I have another
+(this is a CSV, not xslx, and should not read data like this anyway). if
+I have a vector that is the weight of each state, and I have another
 vector that is the death rate of each state, how can I calculated the
-weighted average death rate?” (did not make use of this)
-
-“how can I make this one vector with multiple elements:
-as.vector(unique(cdcmort\$YEAR))” (this is already a vector)
-
-“what about the following, why does it say they have different lengths:
+weighted average death rate? (did not make use of this). how can I make
+this one vector with multiple elements:
+as.vector(unique(cdcmort\$YEAR))” (this is already a vector). what about
+the following, why does it say they have different lengths:
 as.vector(meanmort\[2\])” (for this and below, need to use
-meanmort\[\[2\]\] to obtain a vector, otherwise get a dataframe)
-
-“which function in R should I use if I want a bar graph with x and y
-specified by me” (learned that I should use barplot)
-
-“how to fix this error” — with a screenshot showing this code:
-
-r murders \<- murders \|\> mutate(murder_rate = total / population \*
-100000) \|\> arrange(desc(murder_rate))
-
-top_murd \<- murders\[\[6\]\]\[1:10\] top_state \<-
-as.factor(murders\[\[2\]\]\[1:10\]) barplot(top_murd, top_state,
-xlab=“State”, ylab=“Murder Rate”) “can I add data labels to the graph”
-(did not make use of this)
-
-“how to fix this code:” — with a screenshot showing:
-
-r plot(top_murd, names.arg=top_state, xlab=“State”, ylab=“Murder Rate”,
-ylim=c(0,20), type=“b”) “why are these line segements” — with a
-screenshot showing:
-
-r plot(top_state, top_murd, xlab=“State”, ylab=“Murder Rate”,
-ylim=c(0,20), type=“b”) “if I have two vectors, how to find the
-overlapping elements”
-
-“the U.S. has 50 states and 1 special district of DC?”
-
-“I have the death rates of different years in my dataset (numerical),
-this is considered as continuous data?”
-
-“in the relationship between firearm mortality rate within the U.S. and
-number of permissive / restrictive gun laws, what can be potential
-confounders”
-
-“what about for a country level project?”
-
-“what is wrong with this code:”
-
-r library(ggplot2) meanmort \<- (cdcmort \|\>
-mutate(Population=Deaths./Death.Rate) \|\> group_by(YEAR) \|\>
-summarise(sum(Deaths.)/sum(Population))) meanmort
+meanmort\[\[2\]\] to obtain a vector, otherwise get a dataframe). which
+function in R should I use if I want a bar graph with x and y specified
+by me” (learned that I should use barplot). how to fix this error” —
+with a screenshot showing this code (did not make use of this). how to
+fix this code:” — with a screenshot showing: r plot(top_murd,
+names.arg=top_state, xlab=“State”, ylab=“Murder Rate”, ylim=c(0,20),
+type=“b”). why are these line segements” — with a screenshot showing: r
+plot(top_state, top_murd, xlab=“State”, ylab=“Murder Rate”,
+ylim=c(0,20), type=“b”) (did not make use of this). the U.S. has 50
+states and 1 special district of DC? (yes). I have the death rates of
+different years in my dataset (numerical), this is considered as
+continuous data? (yes). what is wrong with this code: r library(ggplot2)
+meanmort \<- (cdcmort \|\> mutate(Population=Deaths./Death.Rate) \|\>
+group_by(YEAR) \|\> summarise(sum(Deaths.)/sum(Population))) meanmort
+(did not make use of this). Why the original group_by()/count() code did
+not work as expected (should have removed the quotation marks, otherwise
+looking for that specific character). How to solve the insufficient
+sample size issue of having only 10 annual observations (learned that I
+can use state-year combinations). Asked the chatbot to check my code for
+state–year legislation counts and CDC firearm-mortality. How to include
+zero-count state-years (learned about using the complete() function),
+which function should I use to rename columns (learned about using the
+rename function, with new name on the left). Whether one CDC mortality
+record per state-year makes association analysis reasonable (yes).
+Whether my use of regression methods are appropriate in this context
+(mostly yes). How can I resolve the discrepancies between the
+significant results in a simple regression but nonsignificant results in
+a fixed-effects model (the adjustments can make sense, though I did not
+fully agree with the chatbot’s answer). Given the nonsignificant
+predictors, should I make any changes to my approaches (learned that the
+insignificant results are just as valuable, so I kept and reported them
+in the above). Can you provide some guidance on using TabICL in R. How
+to fix KeyError: 0 (learned that I needed to convert some variables to a
+Python like form to run TabICL). Which firearm type—handgun or long
+gun—is more dangerous / related to mortality (chose to use the counts
+for handguns).

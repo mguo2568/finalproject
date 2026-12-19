@@ -690,7 +690,7 @@ Number of Groups: 4 </code></pre>
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb74"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">RMSE</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code>[1] 2.848423</code></pre>
+<pre><code>[1] 2.848422</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -746,12 +746,12 @@ Number of Groups: 4 </code></pre>
 <span><span class="va">RMSE</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">y_test</span> <span class="op">-</span> <span class="va">tabicl_pred</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">MAE</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code>[1] 1.210563</code></pre>
+<pre><code>[1] 1.210562</code></pre>
 </div>
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb84"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">RMSE</span></span></code></pre></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code>[1] 1.759037</code></pre>
+<pre><code>[1] 1.759036</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -777,7 +777,7 @@ Number of Groups: 4 </code></pre>
 <p>With the 2010 homicide mortality rate as a predictor, the model achived an adjusted R squared of about 0.83, MAE of 1.210562, and RMSE of 1.759036. Despite the small dataset, prediction accuracy can be improved with additional regional information on homicide mortality rate. It is possible that the homicide mortality rate in 2010 provides some signals for the safety status of the region, which can be helpful for predicting firearm mortality.</p>
 <p>Limitations: The dataset by region-state is rather small. A larger sample size may be warranted for evaluating the prediction model and drawing valid inference conclusions, since the TabICL model can overfit and non-generalizable associational conclusions may have been drawn due to randomness. Furthermore, the CDC murders dataset only provides homicide mortality in 2010, and data from 16 years ago may not reflect the current situations of the states. Last but not least, similar to the <code>firearm_legis</code> vignette, a greater variety of machine learning approaches can be tested to find the best model for prediction.</p>
 <hr>
-<p>AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts:</p>
+<p>AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts: How to understand the fixed-effects model under this context, is residual standard error the same as RMSE (not really, they have different denominator). Does my grouping by region-year and use of nlme random-effects models make sense here (mostly, but the chatbot did not like the small sample size). Asked AI to check a few of my interpretations (it strongly emphasized that I can only state that this is a study of associations). What is the best way to split the state-year or region-year data into training and test sets (followed the suggestions of using older years as training and newer years as testing). Whether using TabICL for prediction makes sense in this context (yes). How to fix Quarto rendering errors (setwd). Why pkgdown failed while building the site (should have removed the archive folder). why article pages had the same title (needed to change the yaml header). Where to put Quarto settings such as code-fold (in the YAML header). Give me fives states for Northeastern, Midwestern, and West Coast states. Whether code selecting Northeast and Midwest states had syntax errors. if I have two vectors, how to find the overlapping elements (the intersect function)</p>
 </section></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

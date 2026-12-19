@@ -786,7 +786,7 @@ Code
 RMSE
 ```
 
-    [1] 2.848423
+    [1] 2.848422
 
 Code
 
@@ -854,7 +854,7 @@ RMSE <- sqrt(mean((y_test - tabicl_pred)^2))
 MAE
 ```
 
-    [1] 1.210563
+    [1] 1.210562
 
 Code
 
@@ -863,7 +863,7 @@ Code
 RMSE
 ```
 
-    [1] 1.759037
+    [1] 1.759036
 
 Code
 
@@ -907,4 +907,21 @@ approaches can be tested to find the best model for prediction.
 ------------------------------------------------------------------------
 
 AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard
-Sandbox. Prompts:
+Sandbox. Prompts: How to understand the fixed-effects model under this
+context, is residual standard error the same as RMSE (not really, they
+have different denominator). Does my grouping by region-year and use of
+nlme random-effects models make sense here (mostly, but the chatbot did
+not like the small sample size). Asked AI to check a few of my
+interpretations (it strongly emphasized that I can only state that this
+is a study of associations). What is the best way to split the
+state-year or region-year data into training and test sets (followed the
+suggestions of using older years as training and newer years as
+testing). Whether using TabICL for prediction makes sense in this
+context (yes). How to fix Quarto rendering errors (setwd). Why pkgdown
+failed while building the site (should have removed the archive folder).
+why article pages had the same title (needed to change the yaml header).
+Where to put Quarto settings such as code-fold (in the YAML header).
+Give me fives states for Northeastern, Midwestern, and West Coast
+states. Whether code selecting Northeast and Midwest states had syntax
+errors. if I have two vectors, how to find the overlapping elements (the
+intersect function)

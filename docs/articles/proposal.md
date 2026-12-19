@@ -54,9 +54,19 @@ Atemkeng 2026](#ref-Brima2026)) and ([Ilic et al. 2022](#ref-Ilic2022)).
 ------------------------------------------------------------------------
 
 AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard
-Sandbox. Prompts: “is there any way to indicate who this is addressed to
-in the YAML header in a qmd file” (learned that I can add a recipient in
-the YAML header)
+Sandbox. Prompts: is there any way to indicate who this is addressed to
+in the YAML header in a qmd file (learned that I can add a recipient in
+the YAML header). What does it mean to structure text in a .qmd file
+using “Markdown”, and whether Markdown just means using \# (used \# and
+separators for multiple paragraphs); How to resolve errors with
+converting .nbib files to BibTeX, where to find find citation keys and
+add in text citation (made the mistake of converting an already
+converted file, which caused the error). in the relationship between
+firearm mortality rate within the U.S. and number of permissive /
+restrictive gun laws, what can be potential confounders? what about for
+a country level project? (learned that other than political climate,
+potential confounders can also include demographics and economic
+conditions)
 
 Code
 
