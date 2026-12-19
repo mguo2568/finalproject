@@ -69,8 +69,9 @@
 
 
 
-    <section class="section level2"><h2 id="abstract-motivation-and-giving-some-indication-of-your-results">Abstract (motivation and giving some indication of your results)<a class="anchor" aria-label="anchor" href="#abstract-motivation-and-giving-some-indication-of-your-results"></a>
+    <section class="section level2"><h2 id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
 </h2>
+<p>A large proportion of homicides were committed with firearms. Therefore, I am interested in the connections between datasets for the firearm mortality and homicide mortality. The three datasets for gun legislation, firearm mortality, and homicide mortality can be connected by states in the U.S. The homicide mortality dataset provides definitions of regions and the homicide mortality by state and region in 2010. With these connections and new information, analyses similar to those in the <code>firearm_legis</code> vignette were conducted to assess possible associational relationships between firearm mortality and a number of predictors available in the datasets. Predictors that were discovered to be significant include the numbers of permissive and restrictive legislative changes, as well as the regional homicide mortality in 2010.</p>
 </section><section class="section level2"><h2 id="descriptive-statistics">Descriptive Statistics<a class="anchor" aria-label="anchor" href="#descriptive-statistics"></a>
 </h2>
 <section class="level2"><h3 id="cdc-homicide-mortality">CDC Homicide Mortality<a class="anchor" aria-label="anchor" href="#cdc-homicide-mortality"></a>
@@ -93,6 +94,7 @@
  $ total     : num  135 19 232 93 1257 ...</code></pre>
 </div>
 </div>
+<p>The following code calculates the murder rate for each state and shows the top 10 states with the highest murder rates.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></code></pre></div>
@@ -141,6 +143,7 @@ Attaching package: 'dplyr'</code></pre>
 </div>
 </div>
 </div>
+<p>The following code calculates each state’s population as a proportional of total population in the United States and shows the top 10 states with the highest population proportions.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">murders_pop</span> <span class="op">&lt;-</span> <span class="va">murders</span></span>
@@ -174,6 +177,7 @@ Attaching package: 'dplyr'</code></pre>
 </div>
 </div>
 </div>
+<p>Since the states with a higher population proportion contribute more to the overall murder rate in the U.S., I was interested in finding the intersection of the two lists above. It turns out that Michigan and Georgia are on both lists.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://generics.r-lib.org/reference/setops.html" class="external-link">intersect</a></span><span class="op">(</span><span class="va">murders</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">]</span>, <span class="va">murders_pop</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
@@ -185,7 +189,7 @@ Attaching package: 'dplyr'</code></pre>
 </h2>
 <section class="level2"><h3 id="poisson-regression">Poisson Regression<a class="anchor" aria-label="anchor" href="#poisson-regression"></a>
 </h3>
-<p>Having lived in Northeastern and Midwestern states within the United States, I am interested in whether murder rates differ between these two regions and thus ran a similar analysis to that in Problem Set 6 for these two regions. Northeastern states include New York, Pennsylvania, Massachusetts, Connecticut, and New Jersey. Midwestern states include Illinois, Indiana, Ohio, Michigan, and Wisconsin.</p>
+<p>Having lived in Northeastern and Midwestern states within the United States, I am interested in whether murder rates differ between these two regions and thus ran a similar regression analysis to that in Problem Set 6 for these two regions. Northeastern states include New York, Pennsylvania, Massachusetts, Connecticut, and New Jersey. Midwestern states include Illinois, Indiana, Ohio, Michigan, and Wisconsin.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">northeast</span> <span class="op">&lt;-</span> <span class="va">murders</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">abb</span><span class="op">==</span><span class="st">"CT"</span><span class="op">|</span><span class="va">abb</span><span class="op">==</span><span class="st">"NY"</span><span class="op">|</span><span class="va">abb</span><span class="op">==</span><span class="st">"PA"</span><span class="op">|</span><span class="va">abb</span><span class="op">==</span><span class="st">"MA"</span><span class="op">|</span><span class="va">abb</span><span class="op">==</span><span class="st">"NJ"</span><span class="op">)</span></span>
@@ -195,6 +199,7 @@ Attaching package: 'dplyr'</code></pre>
 <pre><code>[1] 2.814051</code></pre>
 </div>
 </div>
+<p>The overall murder rate in the Northeastern region is about 2.81 per 100000 people according to the CDC data.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">midwestern</span> <span class="op">&lt;-</span> <span class="va">murders</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">abb</span><span class="op">==</span><span class="st">"IL"</span><span class="op">|</span><span class="va">abb</span><span class="op">==</span><span class="st">"IN"</span><span class="op">|</span><span class="va">abb</span><span class="op">==</span><span class="st">"OH"</span><span class="op">|</span><span class="va">abb</span><span class="op">==</span><span class="st">"MI"</span><span class="op">|</span><span class="va">abb</span><span class="op">==</span><span class="st">"WI"</span><span class="op">)</span></span>
@@ -205,6 +210,7 @@ Attaching package: 'dplyr'</code></pre>
 <pre><code>[1] 2.856431</code></pre>
 </div>
 </div>
+<p>The overall murder rate in the Midwestern region is about 2.86 per 100000 people according to the CDC data.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">NEMW</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">northeast</span>, <span class="va">midwestern</span><span class="op">)</span></span>
@@ -224,6 +230,7 @@ Attaching package: 'dplyr'</code></pre>
 10     Wisconsin  WI North Central    5686986    97    1.705649 midwestern</code></pre>
 </div>
 </div>
+<p>A new dataset was created to include information such as murder count, population, and region categories under my definition.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lm_pois</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">total</span> <span class="op">~</span> <span class="va">NEMWRegion</span><span class="op">-</span><span class="fl">1</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/offset.html" class="external-link">offset</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="va">population</span><span class="op">/</span><span class="fl">100000</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -261,8 +268,11 @@ NEMWRegionmidwestern 2.705430 3.012944
 NEMWRegionnortheast  2.670952 2.962168</code></pre>
 </div>
 </div>
-<hr></section><section class="level2"><h3 id="inference-with-linear-model">Inference with Linear Model<a class="anchor" aria-label="anchor" href="#inference-with-linear-model"></a>
+</section><section class="level2"><h3 id="taking-exp-of-the-coefficients-in-the-poisson-model-output-results-in-the-same-murder-rates-as-calculated-from-the-tables-above--the-95-confidence-intervals-for-the-two-regions-overlap-which-further-illustrates-that-there-is-no-significant-difference-between-the-murder-rates-of-these-two-regions--this-pleasantly-aligns-with-my-living-experiences-in-the-two-regions-">Taking exp() of the coefficients in the Poisson model output results in the same murder rates as calculated from the tables above. The 95% confidence intervals for the two regions overlap, which further illustrates that there is no significant difference between the murder rates of these two regions. This pleasantly aligns with my living experiences in the two regions.<a class="anchor" aria-label="anchor" href="#taking-exp-of-the-coefficients-in-the-poisson-model-output-results-in-the-same-murder-rates-as-calculated-from-the-tables-above--the-95-confidence-intervals-for-the-two-regions-overlap-which-further-illustrates-that-there-is-no-significant-difference-between-the-murder-rates-of-these-two-regions--this-pleasantly-aligns-with-my-living-experiences-in-the-two-regions-"></a>
 </h3>
+</section><section class="level2"><h3 id="inference-with-linear-model">Inference with Linear Model<a class="anchor" aria-label="anchor" href="#inference-with-linear-model"></a>
+</h3>
+<p>Approaches for data preparation and regression analysis in this section are similar to those in the <code>firearm_legis</code> document. However, instead of by state-year, data is divided by region-year. The “region” here is defined by the original CDC database, rather than based on my personal interest (as is the case in the previous section). The CDC murders dataset only has homicide mortality for 51 states in 2010, while the datasets for RAND gun legislation and firearm mortality has observations for multiple years. Fortunately, these datasets can be connected via states.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># data acquisition</span></span>
@@ -456,6 +466,7 @@ Attaching package: 'lubridate'</code></pre>
 <span><span class="va">df_murd</span> <span class="op">&lt;-</span> <span class="va">df_murd</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">murders_region</span>, by <span class="op">=</span> <span class="st">"region"</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
+<p>The code above calculates a murder rate for each region in 2010. A value of this feature can be obtained for each row based on the region in that row.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb52"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lm_murd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mean.rate</span> <span class="op">~</span> <span class="va">restrictive_murd</span> <span class="op">+</span> <span class="va">permissive_murd</span> <span class="op">+</span> <span class="va">handgun_murd</span> <span class="op">+</span> <span class="va">pp_murd</span> <span class="op">+</span> <span class="va">homicide_rate_2010</span>, data<span class="op">=</span><span class="va">df_murd</span><span class="op">)</span></span>
@@ -486,6 +497,7 @@ Multiple R-squared:  0.4535,    Adjusted R-squared:  0.3816
 F-statistic: 6.307 on 5 and 38 DF,  p-value: 0.0002364</code></pre>
 </div>
 </div>
+<p>Based on the output of the linear model above and an alpha significance level of 0.05, predictors that are significantly associated with firearm mortality include the number of restrictive legislative changes, the number of law classes counted as prohibited processor, and regional homicide mortality rate in 2010.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb54"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lm_murd_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mean.rate</span> <span class="op">~</span> <span class="va">restrictive_murd</span> <span class="op">+</span> <span class="va">permissive_murd</span>, data<span class="op">=</span><span class="va">df_murd</span><span class="op">)</span></span>
@@ -513,6 +525,7 @@ Multiple R-squared:  0.2185,    Adjusted R-squared:  0.1804
 F-statistic: 5.732 on 2 and 41 DF,  p-value: 0.006381</code></pre>
 </div>
 </div>
+<p>Based on the output of the linear model above and an alpha significance level of 0.05, predictors that are significantly associated with firearm mortality include the number of permissive legislative changes. This is different from the conclusion based on the state-year data in the <code>firearm_legis</code> vignette, where the number of restrictive legislative changes is significantly associated with firearm mortality.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("fixest")</span></span>
@@ -544,6 +557,7 @@ RMSE: 0.601125     Adj. R2: 0.965281
 <code class="sourceCode R"><span><span class="co"># accounts for state features that remain the same over time and changes across time in all states.  </span></span></code></pre></div>
 </details>
 </div>
+<p>After adjusting for state features that remain the same over time and changes across time in all states, the numbers of permissive and restrictive legislative changes are not significantly associated with firearm mortality.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb61"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://svn.r-project.org/R-packages/trunk/nlme/" class="external-link">nlme</a></span><span class="op">)</span></span></code></pre></div>
@@ -621,9 +635,10 @@ Number of Observations: 44
 Number of Groups: 4 </code></pre>
 </div>
 </div>
+<p>In the lme model above, while firearm mortality has a statistically significant association with most years, it does not have statistically significant associations with the numbers of permissive and restrictive legislative changes.</p>
 <hr></section><section class="level2"><h3 id="tabicl-prediction">TabICL prediction<a class="anchor" aria-label="anchor" href="#tabicl-prediction"></a>
 </h3>
-<p>Previously predictions were made for firearm mortality based on site-year data, which had a sample size of 561. Here, an attempt is made to predict firearm mortality based on region-year data with a sample size of about 44, with homicide mortality in 2010 provided by the murders dataset as an additional predictor.</p>
+<p>During my discussions with research mentors earlier this semester, I learned that tabular foundation models may have an advantage over other prediction models when the sample size is relatively small. The region-year dataset constructed above provides an opportunity to test the TabICL model under this setting. Previously predictions were made for firearm mortality based on state-year data, which had a sample size of 561. Here, an attempt is made to predict firearm mortality based on region-year data with a sample size of only 44. To make the results as comparable as possible with the <code>firearm_legis</code> vignette, I ran prediction models without and with the homicide mortality in 2010 provided by the murders dataset as an additional predictor.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb66"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("reticulate")</span></span>
@@ -698,6 +713,7 @@ Number of Groups: 4 </code></pre>
 <pre><code>[1] 0.5654408</code></pre>
 </div>
 </div>
+<p>Without the 2010 homicide mortality rate as a predictor, the model achived an adjusted R squared of about 0.57, MAE of 2.177435, and RMSE of 2.848422.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb79"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pd</span> <span class="op">&lt;-</span> <span class="fu">reticulate</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/reticulate/reference/import.html" class="external-link">import</a></span><span class="op">(</span><span class="st">"pandas"</span><span class="op">)</span></span>
@@ -758,6 +774,8 @@ Number of Groups: 4 </code></pre>
 <pre><code>[1] 0.8342743</code></pre>
 </div>
 </div>
+<p>With the 2010 homicide mortality rate as a predictor, the model achived an adjusted R squared of about 0.83, MAE of 1.210562, and RMSE of 1.759036. Despite the small dataset, prediction accuracy can be improved with additional regional information on homicide mortality rate. It is possible that the homicide mortality rate in 2010 provides some signals for the safety status of the region, which can be helpful for predicting firearm mortality.</p>
+<p>Limitations: The dataset by region-state is rather small. A larger sample size may be warranted for evaluating the prediction model and drawing valid inference conclusions, since the TabICL model can overfit and non-generalizable associational conclusions may have been drawn due to randomness. Furthermore, the CDC murders dataset only provides homicide mortality in 2010, and data from 16 years ago may not reflect the current situations of the states. Last but not least, similar to the <code>firearm_legis</code> vignette, a greater variety of machine learning approaches can be tested to find the best model for prediction.</p>
 <hr>
 <p>AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts:</p>
 </section></section><script id="quarto-html-after-body" type="application/javascript">

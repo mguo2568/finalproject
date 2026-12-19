@@ -1,6 +1,19 @@
 # Homicide Mortality, Firearm Mortality, and Gun Legislation
 
-## Abstract (motivation and giving some indication of your results)
+## Abstract
+
+A large proportion of homicides were committed with firearms. Therefore,
+I am interested in the connections between datasets for the firearm
+mortality and homicide mortality. The three datasets for gun
+legislation, firearm mortality, and homicide mortality can be connected
+by states in the U.S. The homicide mortality dataset provides
+definitions of regions and the homicide mortality by state and region in
+2010. With these connections and new information, analyses similar to
+those in the `firearm_legis` vignette were conducted to assess possible
+associational relationships between firearm mortality and a number of
+predictors available in the datasets. Predictors that were discovered to
+be significant include the numbers of permissive and restrictive
+legislative changes, as well as the regional homicide mortality in 2010.
 
 ## Descriptive Statistics
 
@@ -29,6 +42,9 @@ str(murders)
      $ region    : Factor w/ 4 levels "Northeast","South",..: 2 4 4 2 4 4 1 2 2 2 ...
      $ population: num  4779736 710231 6392017 2915918 37253956 ...
      $ total     : num  135 19 232 93 1257 ...
+
+The following code calculates the murder rate for each state and shows
+the top 10 states with the highest murder rates.
 
 Code
 
@@ -80,6 +96,10 @@ barplot(top_murd, names.arg=top_state, xlab="State", ylab="Murder Rate", ylim=c(
 
 ![](homi_files/figure-html/unnamed-chunk-3-1.png)
 
+The following code calculates each state’s population as a proportional
+of total population in the United States and shows the top 10 states
+with the highest population proportions.
+
 Code
 
 ``` r
@@ -114,6 +134,11 @@ barplot(top_pop, names.arg=top_pop_state, xlab="State", ylab="Population Proport
 
 ![](homi_files/figure-html/unnamed-chunk-5-1.png)
 
+Since the states with a higher population proportion contribute more to
+the overall murder rate in the U.S., I was interested in finding the
+intersection of the two lists above. It turns out that Michigan and
+Georgia are on both lists.
+
 Code
 
 ``` r
@@ -129,10 +154,10 @@ intersect(murders[[2]][1:10], murders_pop[[2]][1:10])
 
 Having lived in Northeastern and Midwestern states within the United
 States, I am interested in whether murder rates differ between these two
-regions and thus ran a similar analysis to that in Problem Set 6 for
-these two regions. Northeastern states include New York, Pennsylvania,
-Massachusetts, Connecticut, and New Jersey. Midwestern states include
-Illinois, Indiana, Ohio, Michigan, and Wisconsin.
+regions and thus ran a similar regression analysis to that in Problem
+Set 6 for these two regions. Northeastern states include New York,
+Pennsylvania, Massachusetts, Connecticut, and New Jersey. Midwestern
+states include Illinois, Indiana, Ohio, Michigan, and Wisconsin.
 
 Code
 
@@ -145,6 +170,9 @@ northeast_mr
 
     [1] 2.814051
 
+The overall murder rate in the Northeastern region is about 2.81 per
+100000 people according to the CDC data.
+
 Code
 
 ``` r
@@ -156,6 +184,9 @@ midwestern_mr
 ```
 
     [1] 2.856431
+
+The overall murder rate in the Midwestern region is about 2.86 per
+100000 people according to the CDC data.
 
 Code
 
@@ -177,6 +208,9 @@ NEMW_2
     8           Ohio  OH North Central   11536504   310    2.687123 midwestern
     9        Indiana  IN North Central    6483802   142    2.190073 midwestern
     10     Wisconsin  WI North Central    5686986    97    1.705649 midwestern
+
+A new dataset was created to include information such as murder count,
+population, and region categories under my definition.
 
 Code
 
@@ -219,9 +253,19 @@ exp(confint(lm_pois))
     NEMWRegionmidwestern 2.705430 3.012944
     NEMWRegionnortheast  2.670952 2.962168
 
-------------------------------------------------------------------------
+### Taking exp() of the coefficients in the Poisson model output results in the same murder rates as calculated from the tables above. The 95% confidence intervals for the two regions overlap, which further illustrates that there is no significant difference between the murder rates of these two regions. This pleasantly aligns with my living experiences in the two regions.
 
 ### Inference with Linear Model
+
+Approaches for data preparation and regression analysis in this section
+are similar to those in the `firearm_legis` document. However, instead
+of by state-year, data is divided by region-year. The “region” here is
+defined by the original CDC database, rather than based on my personal
+interest (as is the case in the previous section). The CDC murders
+dataset only has homicide mortality for 51 states in 2010, while the
+datasets for RAND gun legislation and firearm mortality has observations
+for multiple years. Fortunately, these datasets can be connected via
+states.
 
 Code
 
@@ -448,6 +492,10 @@ murders_region <- murders |> group_by(region) |> summarise( homicide_rate_2010 =
 df_murd <- df_murd |> left_join(murders_region, by = "region")
 ```
 
+The code above calculates a murder rate for each region in 2010. A value
+of this feature can be obtained for each row based on the region in that
+row.
+
 Code
 
 ``` r
@@ -479,6 +527,12 @@ summary(lm_murd)
     Multiple R-squared:  0.4535,    Adjusted R-squared:  0.3816
     F-statistic: 6.307 on 5 and 38 DF,  p-value: 0.0002364
 
+Based on the output of the linear model above and an alpha significance
+level of 0.05, predictors that are significantly associated with firearm
+mortality include the number of restrictive legislative changes, the
+number of law classes counted as prohibited processor, and regional
+homicide mortality rate in 2010.
+
 Code
 
 ``` r
@@ -506,6 +560,13 @@ summary(lm_murd_2)
     Residual standard error: 3.661 on 41 degrees of freedom
     Multiple R-squared:  0.2185,    Adjusted R-squared:  0.1804
     F-statistic: 5.732 on 2 and 41 DF,  p-value: 0.006381
+
+Based on the output of the linear model above and an alpha significance
+level of 0.05, predictors that are significantly associated with firearm
+mortality include the number of permissive legislative changes. This is
+different from the conclusion based on the state-year data in the
+`firearm_legis` vignette, where the number of restrictive legislative
+changes is significantly associated with firearm mortality.
 
 Code
 
@@ -547,6 +608,11 @@ Code
 
 # accounts for state features that remain the same over time and changes across time in all states.  
 ```
+
+After adjusting for state features that remain the same over time and
+changes across time in all states, the numbers of permissive and
+restrictive legislative changes are not significantly associated with
+firearm mortality.
 
 Code
 
@@ -629,15 +695,26 @@ summary(lme1)
     Number of Observations: 44
     Number of Groups: 4 
 
+In the lme model above, while firearm mortality has a statistically
+significant association with most years, it does not have statistically
+significant associations with the numbers of permissive and restrictive
+legislative changes.
+
 ------------------------------------------------------------------------
 
 ### TabICL prediction
 
-Previously predictions were made for firearm mortality based on
-site-year data, which had a sample size of 561. Here, an attempt is made
-to predict firearm mortality based on region-year data with a sample
-size of about 44, with homicide mortality in 2010 provided by the
-murders dataset as an additional predictor.
+During my discussions with research mentors earlier this semester, I
+learned that tabular foundation models may have an advantage over other
+prediction models when the sample size is relatively small. The
+region-year dataset constructed above provides an opportunity to test
+the TabICL model under this setting. Previously predictions were made
+for firearm mortality based on state-year data, which had a sample size
+of 561. Here, an attempt is made to predict firearm mortality based on
+region-year data with a sample size of only 44. To make the results as
+comparable as possible with the `firearm_legis` vignette, I ran
+prediction models without and with the homicide mortality in 2010
+provided by the murders dataset as an additional predictor.
 
 Code
 
@@ -732,6 +809,10 @@ r2_test
 
     [1] 0.5654408
 
+Without the 2010 homicide mortality rate as a predictor, the model
+achived an adjusted R squared of about 0.57, MAE of 2.177435, and RMSE
+of 2.848422.
+
 Code
 
 ``` r
@@ -804,6 +885,24 @@ r2_test
 ```
 
     [1] 0.8342743
+
+With the 2010 homicide mortality rate as a predictor, the model achived
+an adjusted R squared of about 0.83, MAE of 1.210562, and RMSE of
+1.759036. Despite the small dataset, prediction accuracy can be improved
+with additional regional information on homicide mortality rate. It is
+possible that the homicide mortality rate in 2010 provides some signals
+for the safety status of the region, which can be helpful for predicting
+firearm mortality.
+
+Limitations: The dataset by region-state is rather small. A larger
+sample size may be warranted for evaluating the prediction model and
+drawing valid inference conclusions, since the TabICL model can overfit
+and non-generalizable associational conclusions may have been drawn due
+to randomness. Furthermore, the CDC murders dataset only provides
+homicide mortality in 2010, and data from 16 years ago may not reflect
+the current situations of the states. Last but not least, similar to the
+`firearm_legis` vignette, a greater variety of machine learning
+approaches can be tested to find the best model for prediction.
 
 ------------------------------------------------------------------------
 
