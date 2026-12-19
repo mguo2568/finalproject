@@ -1,4 +1,4 @@
-# Fire Arm Mortality and Gun Legislation
+# Firearm Mortality and Gun Legislation
 
 ## Abstract
 

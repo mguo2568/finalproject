@@ -2,7 +2,7 @@
 
 ### All vignettes
 
-- [Fire Arm Mortality and Gun
+- [Firearm Mortality and Gun
   Legislation](https://github.com/vjcitn/bst260project-template/articles/firearm_legis.md):
 - [Homicide Mortality, Firearm Mortality, and Gun
   Legislation](https://github.com/vjcitn/bst260project-template/articles/homi.md):
